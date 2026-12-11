@@ -1,0 +1,45 @@
+import type { ComponentType } from 'react';
+import type { FeatureFlagKey } from './flags.ts';
+import type { Permission } from './permissions.ts';
+
+export const MODULE_IDS = ['catalog', 'requests', 'admin'] as const;
+
+export type ModuleId = (typeof MODULE_IDS)[number];
+
+/** Icon names the shell knows how to render. Modules reference icons by name only. */
+export type NavIconName = 'catalog' | 'requests' | 'approvals' | 'admin' | 'flags';
+
+export interface NavItem {
+  readonly label: string;
+  /** Absolute path; must live under the owning module's basePath. */
+  readonly path: `/${string}`;
+  readonly icon: NavIconName;
+  /** Extra permissions needed for this entry, on top of the module's own. */
+  readonly requires?: readonly Permission[];
+}
+
+/** Shape of a module's lazily loaded entry chunk. */
+export interface FeatureModuleEntry {
+  readonly default: ComponentType;
+}
+
+/**
+ * The contract every feature module fulfils.
+ *
+ * The manifest is small and loaded eagerly so the shell can build navigation
+ * and enforce access without downloading module code. The module's UI lives
+ * behind `load()`, which the shell calls only when the module is visited.
+ * Inside its basePath a module owns its own routes.
+ */
+export interface FeatureModule {
+  readonly id: ModuleId;
+  readonly displayName: string;
+  readonly description: string;
+  readonly basePath: `/${string}`;
+  /** Every permission listed here is needed to open the module at all. */
+  readonly requiredPermissions: readonly Permission[];
+  /** When set, the module is hidden while this flag is off. */
+  readonly featureFlag?: FeatureFlagKey;
+  readonly navigation: readonly NavItem[];
+  readonly load: () => Promise<FeatureModuleEntry>;
+}
