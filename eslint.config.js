@@ -5,6 +5,52 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+/*
+ * Workspace boundaries, as editor feedback while typing. The complete check
+ * (package.json files, relative paths across workspaces, dynamic imports) is
+ * scripts/architecture/check.ts.
+ */
+const TEST_FILES = ['**/*.test.{ts,tsx}', '**/src/test/**'];
+const HIGHER_LAYERS = ['@procura/module-*', '@procura/shell', '@procura/mock-api'];
+
+const importsOf = (names) => names.flatMap((name) => [name, `${name}/*`]);
+const restrict = (...patterns) => ({ 'no-restricted-imports': ['error', { patterns }] });
+
+const MODULES_ARE_ISOLATED = {
+  group: importsOf(['@procura/module-*', '@procura/shell']),
+  message:
+    'Feature modules never import each other or the shell. Emit an event from @procura/contracts, or link by URL.',
+};
+const NO_DEMO_BACKEND = {
+  group: importsOf(['@procura/mock-api']),
+  message: 'The demo backend is for tests, and for the shell through a dynamic import() only.',
+};
+const upward = (names) => ({
+  group: importsOf(names),
+  message:
+    'Shared packages must not import packages above or beside them. The layers are listed in scripts/architecture/rules.ts.',
+});
+
+const boundaries = [
+  {
+    files: ['packages/contracts/src/**', 'packages/ui/src/**'],
+    rules: restrict(
+      upward(['@procura/contracts', '@procura/ui', '@procura/platform', ...HIGHER_LAYERS]),
+    ),
+  },
+  {
+    files: ['packages/platform/src/**', 'packages/mock-api/src/**'],
+    rules: restrict(upward(['@procura/ui', '@procura/platform', ...HIGHER_LAYERS])),
+  },
+  { files: ['modules/*/src/**'], rules: restrict(MODULES_ARE_ISOLATED, NO_DEMO_BACKEND) },
+  {
+    // Later blocks win: tests may use the demo backend, but still not other modules.
+    files: TEST_FILES.map((glob) => `modules/*/${glob}`),
+    rules: restrict(MODULES_ARE_ISOLATED),
+  },
+  { files: ['apps/*/src/**'], ignores: TEST_FILES, rules: restrict(NO_DEMO_BACKEND) },
+];
+
 export default tseslint.config(
   {
     ignores: [
@@ -53,4 +99,5 @@ export default tseslint.config(
     files: ['**/*.js'],
     extends: [tseslint.configs.disableTypeChecked],
   },
+  ...boundaries,
 );
