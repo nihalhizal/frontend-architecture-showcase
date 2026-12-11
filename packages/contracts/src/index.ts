@@ -1,4 +1,10 @@
-export type { AppEventMap, AppEventType, Money, ToastTone } from './events.ts';
+export {
+  APP_EVENT_TYPES,
+  type AppEventMap,
+  type AppEventType,
+  type Money,
+  type ToastTone,
+} from './events.ts';
 export {
   DEFAULT_FLAG_STATE,
   FEATURE_FLAGS,
@@ -21,6 +27,7 @@ export {
 export {
   isPermission,
   isRole,
+  PERMISSION_DESCRIPTIONS,
   PERMISSIONS,
   ROLE_LABELS,
   ROLE_PERMISSIONS,

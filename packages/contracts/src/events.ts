@@ -45,3 +45,16 @@ export type AppEventMap = {
 };
 
 export type AppEventType = keyof AppEventMap;
+
+/** Every event type at runtime, e.g. for an event log. The check below keeps it complete. */
+export const APP_EVENT_TYPES = [
+  'requests/item-added',
+  'requests/submitted',
+  'session/role-changed',
+  'notifications/toast',
+] as const satisfies readonly AppEventType[];
+
+type MissingEventTypes = Exclude<AppEventType, (typeof APP_EVENT_TYPES)[number]>;
+// Fails to compile when an event is added to AppEventMap but not listed above.
+const eventTypesAreComplete: [MissingEventTypes] extends [never] ? true : MissingEventTypes = true;
+void eventTypesAreComplete;

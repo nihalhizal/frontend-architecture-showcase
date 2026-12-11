@@ -6,8 +6,20 @@ export interface EventBus<M extends Record<string, unknown>> {
   emit<K extends keyof M & string>(type: K, payload: M[K]): void;
   /** Subscribes a handler and returns a function that unsubscribes it. */
   on<K extends keyof M & string>(type: K, handler: EventHandler<M[K]>): () => void;
+  /**
+   * Observes every event, after its handlers ran (logging, devtools). Taps
+   * are not handlers: they do not count in `listenerCount`, so "is anyone
+   * handling this?" checks stay truthful.
+   */
+  tap(observer: EventObserver<M>): () => void;
+  /** Handlers subscribed with `on`; taps are not counted. */
   listenerCount(type: keyof M & string): number;
 }
+
+export type EventObserver<M extends Record<string, unknown>> = <K extends keyof M & string>(
+  type: K,
+  payload: M[K],
+) => void;
 
 export interface EventBusOptions {
   /** Called when a handler throws. Defaults to console.error. */
@@ -29,19 +41,32 @@ export function createEventBus<M extends Record<string, unknown>>(
   options: EventBusOptions = {},
 ): EventBus<M> {
   const handlers = new Map<string, Set<EventHandler<never>>>();
+  const observers = new Set<EventObserver<M>>();
   const onHandlerError = options.onHandlerError ?? defaultErrorHandler;
 
   return {
     emit(type, payload) {
       const current = handlers.get(type);
-      if (!current) return;
-      for (const handler of [...current] as EventHandler<typeof payload>[]) {
+      for (const handler of [...(current ?? [])] as EventHandler<typeof payload>[]) {
         try {
           handler(payload);
         } catch (error) {
           onHandlerError(error, type);
         }
       }
+      for (const observer of [...observers]) {
+        try {
+          observer(type, payload);
+        } catch (error) {
+          onHandlerError(error, type);
+        }
+      }
+    },
+    tap(observer) {
+      observers.add(observer);
+      return () => {
+        observers.delete(observer);
+      };
     },
     on(type, handler) {
       let set = handlers.get(type);

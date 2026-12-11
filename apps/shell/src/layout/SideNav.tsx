@@ -12,6 +12,7 @@ const NAV_ICONS: Readonly<Record<NavIconName, IconName>> = {
   approvals: 'approvals',
   admin: 'admin',
   flags: 'flag',
+  events: 'activity',
 };
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>

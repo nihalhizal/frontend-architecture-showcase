@@ -16,6 +16,16 @@ export const PERMISSIONS = [
 
 export type Permission = (typeof PERMISSIONS)[number];
 
+/** What each permission allows, in the words the admin screen shows. */
+export const PERMISSION_DESCRIPTIONS: Readonly<Record<Permission, string>> = {
+  'catalog:read': 'Browse the product catalog and item details.',
+  'requests:read': 'Open the requests module and read requests visible to the role.',
+  'requests:create': 'Keep a draft request and submit it for approval.',
+  'requests:approve': 'Approve or reject colleagues’ requests, within the approver limit.',
+  'admin:access': 'Open the administration module; approve requests over the limit.',
+  'flags:manage': 'Switch feature flags and reset the demo data.',
+};
+
 export const ROLES = ['requester', 'approver', 'admin'] as const;
 
 export type Role = (typeof ROLES)[number];

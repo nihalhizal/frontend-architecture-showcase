@@ -8,7 +8,7 @@ export const MODULE_IDS = ['catalog', 'requests', 'admin'] as const;
 export type ModuleId = (typeof MODULE_IDS)[number];
 
 /** Icon names the shell knows how to render. Modules reference icons by name only. */
-export type NavIconName = 'catalog' | 'requests' | 'approvals' | 'admin' | 'flags';
+export type NavIconName = 'catalog' | 'requests' | 'approvals' | 'admin' | 'flags' | 'events';
 
 export interface NavItem {
   readonly label: string;

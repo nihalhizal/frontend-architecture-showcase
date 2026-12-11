@@ -81,4 +81,16 @@ describe('createEventBus', () => {
     const bus = createEventBus<TestEvents>();
     expect(() => bus.emit('other', { label: 'nobody listens' })).not.toThrow();
   });
+
+  it('lets taps observe every event without counting as handlers', () => {
+    const bus = createEventBus<TestEvents>();
+    const seen: string[] = [];
+    const untap = bus.tap((type) => seen.push(type));
+    expect(bus.listenerCount('ping')).toBe(0);
+
+    bus.emit('ping', { count: 1 });
+    untap();
+    bus.emit('ping', { count: 2 });
+    expect(seen).toEqual(['ping']);
+  });
 });

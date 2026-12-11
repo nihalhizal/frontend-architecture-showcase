@@ -61,6 +61,7 @@ describe('navigation from manifests', () => {
         'Approvals',
         'Roles & permissions',
         'Feature flags',
+        'Event log',
       ],
     ],
   ] as const)('shows the %s only what they may open', async (role, expected) => {

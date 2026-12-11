@@ -82,6 +82,7 @@ export const ICON_PATHS = {
       <path d="M16 3.75V8h-4.25" />
     </>
   ),
+  activity: <path d="M2.5 10h3.5l2-5.5 4 11 2-5.5h3.5" />,
   inbox: (
     <>
       <path d="M3.5 11 5.5 4.5h9l2 6.5v4.5h-13z" />

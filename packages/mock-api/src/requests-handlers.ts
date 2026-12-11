@@ -7,6 +7,7 @@ import {
 } from '@procura/contracts';
 import {
   AddDraftLineBodySchema,
+  DEMO_API,
   type ApiError,
   DECISION_NOTE_MIN,
   DecisionBodySchema,
@@ -182,6 +183,18 @@ export function createRequestHandlers(db: RequestsDb, wait: () => Promise<void>)
           return HttpResponse.json(db.submit({ id: caller.id, name: caller.name }), {
             status: 201,
           });
+        },
+        wait,
+      ),
+    ),
+
+    http.post(
+      anyOrigin(DEMO_API.reset),
+      guard(
+        'flags:manage',
+        () => {
+          db.reset();
+          return HttpResponse.json({ reset: true });
         },
         wait,
       ),

@@ -4,7 +4,9 @@ export {
   type EventBusOptions,
   type EventErrorHandler,
   type EventHandler,
+  type EventObserver,
 } from './event-bus.ts';
+export { createEventLog, type EventLog, type LoggedEvent } from './event-log.ts';
 export { createFlagService, FLAGS_STORAGE_KEY, type FlagService } from './flags.ts';
 export {
   createModuleRegistry,
@@ -32,6 +34,7 @@ export {
 export { createStore, type Listener, type StateUpdate, type Store } from './store.ts';
 export {
   useEvent,
+  useEventLog,
   useFlag,
   useFlags,
   usePermission,

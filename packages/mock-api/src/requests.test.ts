@@ -1,6 +1,7 @@
 import { DEMO_USER_HEADER, DEMO_USERS } from '@procura/contracts';
 import {
   APPROVER_LIMIT_MINOR,
+  DEMO_API,
   DraftRequestSchema,
   PurchaseRequestSchema,
   RequestListSchema,
@@ -215,6 +216,17 @@ describe('decisions', () => {
       body: { outcome: 'approved', note: 'Signed off by admin.' },
     });
     expect(byAdmin.status).toBe(200);
+  });
+});
+
+describe('demo reset', () => {
+  it('restores the seeded history for administrators only', async () => {
+    await submitDraft();
+    expect((await api(DEMO_API.reset, requester, { method: 'POST' })).status).toBe(403);
+    expect((await api(REQUESTS_API.detail('PR-1029'), requester)).status).toBe(200);
+
+    expect((await api(DEMO_API.reset, admin, { method: 'POST' })).status).toBe(200);
+    expect((await api(REQUESTS_API.detail('PR-1029'), requester)).status).toBe(404);
   });
 });
 

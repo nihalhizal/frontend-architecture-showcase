@@ -1,3 +1,4 @@
+import type { LoggedEvent } from '../event-log.ts';
 import type {
   AppEventMap,
   AppEventType,
@@ -48,4 +49,10 @@ export function useEvent<K extends AppEventType>(
   const onEvent = useEffectEvent(handler);
 
   useEffect(() => events.on(type, (payload) => onEvent(payload)), [events, type]);
+}
+
+/** Recent cross-module events, newest first; re-renders as events arrive. */
+export function useEventLog(): readonly LoggedEvent[] {
+  const { eventLog } = usePlatform();
+  return useSyncExternalStore(eventLog.store.subscribe, eventLog.store.getState);
 }
