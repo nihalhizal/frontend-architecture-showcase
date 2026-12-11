@@ -12,3 +12,7 @@ test-results/
 .env.*
 !.env.example
 .claude/
+
+# Design tool runtime state (decisions themselves are committed)
+.impeccable/hook.cache.json
+.impeccable/questions/

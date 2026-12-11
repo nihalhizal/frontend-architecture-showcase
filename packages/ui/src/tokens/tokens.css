@@ -1,0 +1,170 @@
+/* GENERATED FILE — do not edit by hand.
+ * Source: packages/ui/src/tokens/{palette,scales}.ts
+ * Regenerate: npm run tokens -w @procura/ui
+ */
+
+:root {
+  --font-sans: 'Public Sans Variable', 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 550;
+  --weight-semibold: 650;
+  --weight-bold: 800;
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --control-sm: 2rem;
+  --control-md: 2.5rem;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-overlay: 0 12px 32px rgb(20 23 26 / 0.22), 0 2px 6px rgb(20 23 26 / 0.12);
+  --z-header: 20;
+  --z-overlay: 40;
+  --z-toast: 50;
+}
+
+/* Light is the default; the OS preference applies unless a theme is set explicitly. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #F7F5EF;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #F0EDE4;
+  --color-band: #E7E2D3;
+  --color-ink: #14171A;
+  --color-ink-muted: #4A5257;
+  --color-ink-subtle: #5F676C;
+  --color-rule: #D6D1C2;
+  --color-rule-strong: #14171A;
+  --color-border-control: #767C80;
+  --color-shell: #1F5C46;
+  --color-shell-hover: #184A38;
+  --color-on-shell: #F7F5EF;
+  --color-on-shell-muted: #CFE2D7;
+  --color-accent: #1F5C46;
+  --color-accent-hover: #174836;
+  --color-on-accent: #FFFFFF;
+  --color-tab-catalog: #1F5C46;
+  --color-on-tab-catalog: #FFFFFF;
+  --color-tab-requests: #C9A227;
+  --color-on-tab-requests: #14171A;
+  --color-tab-admin: #4F5D67;
+  --color-on-tab-admin: #FFFFFF;
+  --color-success: #28603A;
+  --color-success-bg: #E2EEDF;
+  --color-warning: #6E5200;
+  --color-warning-bg: #F6EBC2;
+  --color-danger: #9A3412;
+  --color-danger-bg: #F7E3DA;
+  --color-danger-hover: #7F2A0E;
+  --color-on-danger: #FFFFFF;
+  --color-info: #2B5675;
+  --color-info-bg: #E0EAF1;
+  --color-focus: #14171A;
+  --color-selection: #EBD98F;
+  --color-on-selection: #14171A;
+  --color-scrim: rgb(20 23 26 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-bg: #121513;
+    --color-surface: #1A1E1B;
+    --color-surface-sunken: #161A17;
+    --color-band: #252B26;
+    --color-ink: #ECE9E0;
+    --color-ink-muted: #B6BBB4;
+    --color-ink-subtle: #9CA29B;
+    --color-rule: #333A35;
+    --color-rule-strong: #ECE9E0;
+    --color-border-control: #7A827B;
+    --color-shell: #163F31;
+    --color-shell-hover: #1C4D3C;
+    --color-on-shell: #ECE9E0;
+    --color-on-shell-muted: #B9D2C4;
+    --color-accent: #6DBA94;
+    --color-accent-hover: #86C9A7;
+    --color-on-accent: #0E1210;
+    --color-tab-catalog: #6DBA94;
+    --color-on-tab-catalog: #0E1210;
+    --color-tab-requests: #D9B440;
+    --color-on-tab-requests: #0E1210;
+    --color-tab-admin: #A3B1BB;
+    --color-on-tab-admin: #0E1210;
+    --color-success: #86C998;
+    --color-success-bg: #1C2D21;
+    --color-warning: #E4C45E;
+    --color-warning-bg: #2E2814;
+    --color-danger: #F2937A;
+    --color-danger-bg: #3A1F17;
+    --color-danger-hover: #F5AA96;
+    --color-on-danger: #0E1210;
+    --color-info: #93BCDB;
+    --color-info-bg: #17242E;
+    --color-focus: #ECE9E0;
+    --color-selection: #5C4C14;
+    --color-on-selection: #ECE9E0;
+    --color-scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #121513;
+  --color-surface: #1A1E1B;
+  --color-surface-sunken: #161A17;
+  --color-band: #252B26;
+  --color-ink: #ECE9E0;
+  --color-ink-muted: #B6BBB4;
+  --color-ink-subtle: #9CA29B;
+  --color-rule: #333A35;
+  --color-rule-strong: #ECE9E0;
+  --color-border-control: #7A827B;
+  --color-shell: #163F31;
+  --color-shell-hover: #1C4D3C;
+  --color-on-shell: #ECE9E0;
+  --color-on-shell-muted: #B9D2C4;
+  --color-accent: #6DBA94;
+  --color-accent-hover: #86C9A7;
+  --color-on-accent: #0E1210;
+  --color-tab-catalog: #6DBA94;
+  --color-on-tab-catalog: #0E1210;
+  --color-tab-requests: #D9B440;
+  --color-on-tab-requests: #0E1210;
+  --color-tab-admin: #A3B1BB;
+  --color-on-tab-admin: #0E1210;
+  --color-success: #86C998;
+  --color-success-bg: #1C2D21;
+  --color-warning: #E4C45E;
+  --color-warning-bg: #2E2814;
+  --color-danger: #F2937A;
+  --color-danger-bg: #3A1F17;
+  --color-danger-hover: #F5AA96;
+  --color-on-danger: #0E1210;
+  --color-info: #93BCDB;
+  --color-info-bg: #17242E;
+  --color-focus: #ECE9E0;
+  --color-selection: #5C4C14;
+  --color-on-selection: #ECE9E0;
+  --color-scrim: rgb(0 0 0 / 0.6);
+}

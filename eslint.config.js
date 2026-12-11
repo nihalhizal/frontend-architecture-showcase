@@ -34,6 +34,11 @@ export default tseslint.config(
     extends: [reactHooks.configs.flat['recommended-latest'], reactRefresh.configs.vite],
   },
   {
+    // App entry points mount a root and export nothing; Fast Refresh does not apply.
+    files: ['**/main.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['**/*.config.{ts,js}', 'vitest.shared.ts', 'eslint.config.js'],
     languageOptions: { globals: globals.node },
   },

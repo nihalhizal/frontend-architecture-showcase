@@ -1,0 +1,4 @@
+/* Entry stylesheet: import once at the app root via `@procura/ui/styles.css`. */
+@import '@fontsource-variable/public-sans/wght.css';
+@import '../tokens/tokens.css';
+@import './base.css';

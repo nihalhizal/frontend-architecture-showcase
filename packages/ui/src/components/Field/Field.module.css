@@ -1,0 +1,220 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label,
+.checkLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+}
+
+.required {
+  color: var(--color-danger);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-danger);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Control frame shared by text inputs and selects. */
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+
+.control:hover {
+  border-color: var(--color-ink);
+}
+
+.control:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-ink);
+}
+
+.control:has(:invalid:not(:placeholder-shown)),
+.control:has([aria-invalid='true']) {
+  border-color: var(--color-danger);
+  box-shadow: inset 0 0 0 1px var(--color-danger);
+}
+
+.control:has(:disabled) {
+  background: var(--color-surface-sunken);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.md {
+  height: var(--control-md);
+}
+
+.sm {
+  height: var(--control-sm);
+  font-size: var(--text-sm);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  outline: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-ink-subtle);
+  opacity: 1;
+}
+
+.withIcon .input {
+  padding-left: calc(var(--space-3) + 1.25rem + var(--space-2));
+}
+
+.leadingIcon,
+.trailingIcon {
+  position: absolute;
+  pointer-events: none;
+  color: var(--color-ink-muted);
+}
+
+.leadingIcon {
+  left: var(--space-3);
+}
+
+.trailingIcon {
+  right: var(--space-3);
+}
+
+.select .input {
+  padding-right: calc(var(--space-3) + 1.25rem + var(--space-2));
+  cursor: pointer;
+}
+
+.select .input option {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Checkbox */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.checkbox {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkLabel {
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+/* Switch: square track like a printed toggle mark, with the state written out. */
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 4.25rem;
+  height: 1.75rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-normal) var(--motion-ease),
+    border-color var(--motion-normal) var(--motion-ease);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.25rem;
+  height: calc(100% - 6px);
+  background: var(--color-ink-muted);
+  border-radius: 1px;
+  transition: transform var(--motion-normal) var(--motion-ease);
+}
+
+.switchState {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.switch[aria-checked='true'] .thumb {
+  background: var(--color-on-accent);
+  transform: translateX(calc(4.25rem - 1.25rem - 8px));
+}
+
+.switch[aria-checked='true'] .switchState {
+  margin-left: 0;
+  color: var(--color-on-accent);
+}
+
+.switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

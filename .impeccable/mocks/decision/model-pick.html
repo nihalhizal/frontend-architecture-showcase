@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Procura · Price Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:'Public Sans',system-ui,sans-serif;background:#F7F5EF;color:#14171A;font-size:14px;position:relative}
+header{height:64px;background:#1F5C46;color:#F7F5EF;display:flex;align-items:center;gap:24px;padding:0 32px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em}
+.search{flex:1;max-width:560px;background:#F7F5EF;color:#5E676E;padding:10px 14px}
+header nav{display:flex;gap:20px;font-weight:600}
+.user{margin-left:auto;font-size:13px}
+.tabs{position:absolute;right:0;top:96px;display:flex;flex-direction:column;gap:6px}
+.tab{writing-mode:vertical-rl;padding:18px 9px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.t1{background:#1F5C46;color:#F7F5EF}.t2{background:#C9A227}.t3{background:#4F5D67;color:#fff}
+main{padding:28px 80px 0 32px}
+.sec{display:flex;align-items:baseline;gap:16px;border-bottom:4px solid #1F5C46;padding-bottom:8px}
+.sec .no{font-weight:800;font-size:40px;color:#1F5C46}
+h1{font-size:28px;font-weight:800}
+.meta{margin-left:auto;color:#5E676E}
+.filters{display:flex;gap:8px;margin:16px 0}
+.f{background:#fff;border:1px solid #CFCBBE;padding:8px 12px;font-weight:600}
+.f.on{background:#14171A;color:#fff;border-color:#14171A}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:#E9E5D8;padding:6px 10px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5E676E;padding:6px 10px;border-bottom:1px solid #14171A}
+td{padding:9px 10px;border-bottom:1px solid #DDD8CA}
+.r{text-align:right}
+.btn{background:#1F5C46;color:#fff;padding:5px 12px;font-weight:600;font-size:12px}
+.low{color:#9A3412;font-weight:600}
+</style></head><body>
+<header><span class="logo">Procura</span><div class="search">Search 1,284 items by SKU, name, supplier…</div><nav><span>Catalog</span><span>Requests</span><span>Approvals</span></nav><span class="user">Robin Hale · Requester</span></header>
+<div class="tabs" aria-hidden="true"><span class="tab t1">Facilities</span><span class="tab t2">Safety</span><span class="tab t3">Office</span></div>
+<main>
+<div class="sec"><span class="no">04</span><h1>Facilities &amp; maintenance</h1><span class="meta">412 items · page 1 of 18</span></div>
+<div class="filters"><span class="f on">All</span><span class="f">Lighting</span><span class="f">Electrical</span><span class="f">Packaging</span><span class="f">In stock only</span></div>
+<h2>Lighting</h2>
+<table><thead><tr><th>SKU</th><th>Description</th><th>Supplier</th><th>Pack</th><th>Stock</th><th class="r">Each</th><th></th></tr></thead><tbody>
+<tr><td>KS-10442</td><td>LED shop light, 4 ft, 5000K</td><td>Harrow Electric</td><td>1</td><td>240</td><td class="r">$38.90</td><td><span class="btn">Add</span></td></tr>
+<tr><td>KS-10450</td><td>LED tube, T8, 4 ft</td><td>Harrow Electric</td><td>10</td><td>75</td><td class="r">$52.00</td><td><span class="btn">Add</span></td></tr>
+<tr><td>KS-10463</td><td>Exit sign, battery backup</td><td>Harrow Electric</td><td>1</td><td class="low">6</td><td class="r">$44.75</td><td><span class="btn">Add</span></td></tr>
+</tbody></table>
+<h2>Electrical</h2>
+<table><tbody>
+<tr><td>KS-10518</td><td>Cable tray, 12 in, galvanized</td><td>Harrow Electric</td><td>1</td><td>54</td><td class="r">$61.00</td><td><span class="btn">Add</span></td></tr>
+<tr><td>KS-10530</td><td>Extension cord, 25 ft, 12 AWG</td><td>Harrow Electric</td><td>1</td><td>130</td><td class="r">$29.95</td><td><span class="btn">Add</span></td></tr>
+</tbody></table>
+<h2>Packaging</h2>
+<table><tbody>
+<tr><td>KS-30089</td><td>Pallet wrap, 18 in × 1500 ft</td><td>Northgate Pack</td><td>4</td><td>86</td><td class="r">$24.60</td><td><span class="btn">Add</span></td></tr>
+<tr><td>KS-30142</td><td>Corrugated box, 18×12×12</td><td>Northgate Pack</td><td>25</td><td>900</td><td class="r">$1.15</td><td><span class="btn">Add</span></td></tr>
+</tbody></table>
+</main>
+</body></html>

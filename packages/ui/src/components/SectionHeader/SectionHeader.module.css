@@ -1,0 +1,86 @@
+.header {
+  --tab: var(--color-tab-catalog);
+  --on-tab: var(--color-on-tab-catalog);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 4px solid var(--tab);
+}
+
+.catalog {
+  --tab: var(--color-tab-catalog);
+  --on-tab: var(--color-on-tab-catalog);
+}
+
+.requests {
+  --tab: var(--color-tab-requests);
+  --on-tab: var(--color-on-tab-requests);
+}
+
+.admin {
+  --tab: var(--color-tab-admin);
+  --on-tab: var(--color-on-tab-admin);
+}
+
+.main {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.tab {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  min-height: 2.25rem;
+  background: var(--tab);
+  color: var(--on-tab);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.level1 .title {
+  font-size: var(--text-2xl);
+}
+
+.level2 .title {
+  font-size: var(--text-xl);
+}
+
+.level2 {
+  border-bottom-width: 2px;
+}
+
+.description {
+  max-width: 70ch;
+  color: var(--color-ink-muted);
+}
+
+.aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}

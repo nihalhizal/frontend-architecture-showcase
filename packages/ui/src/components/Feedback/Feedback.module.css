@@ -1,0 +1,52 @@
+.skeleton {
+  display: block;
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface) 60%, transparent) 50%,
+      transparent 100%
+    )
+    var(--color-band);
+  background-size: 200% 100%;
+  animation: sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+
+.stateIcon {
+  color: var(--color-ink-muted);
+}
+
+.error .stateIcon {
+  color: var(--color-danger);
+}
+
+.stateTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.stateDescription {
+  max-width: 48ch;
+  color: var(--color-ink-muted);
+}
+
+.stateAction {
+  margin-top: var(--space-2);
+}
