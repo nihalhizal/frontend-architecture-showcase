@@ -1,6 +1,7 @@
 {
   "name": "@procura/ui",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Procura design system: tokens, theme and accessible React components.",
   "type": "module",

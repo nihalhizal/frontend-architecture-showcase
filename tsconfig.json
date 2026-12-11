@@ -9,6 +9,7 @@
     "vitest.shared.ts",
     "playwright.config.ts",
     "playwright.federation.config.ts",
+    "playwright.screenshots.config.ts",
     "e2e",
     "scripts"
   ]

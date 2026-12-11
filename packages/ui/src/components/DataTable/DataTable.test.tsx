@@ -143,4 +143,76 @@ describe('DataTable', () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  describe('stacked layout on narrow containers', () => {
+    const rowCells = (sku: string) => {
+      const row = screen.getByRole('rowheader', { name: sku }).closest('tr');
+      if (!row) throw new Error('row not found');
+      return [...row.children];
+    };
+
+    it('labels each value and uses the row header as the title by default', () => {
+      const { container } = render(
+        <DataTable
+          caption="Catalog items"
+          columns={columns}
+          rows={products}
+          getRowId={(r) => r.sku}
+        />,
+      );
+      expect(container.firstElementChild).toHaveClass(/stackable/);
+      expect(rowCells('KS-20117').map((cell) => cell.getAttribute('data-label'))).toEqual([
+        null,
+        'Item',
+        'Unit price',
+      ]);
+    });
+
+    it('can promote another column to the title and label non-text headers', () => {
+      render(
+        <DataTable
+          caption="Catalog items"
+          columns={[
+            columns[0]!,
+            { ...columns[1]!, stackedTitle: true },
+            { ...columns[2]!, header: <strong>Unit price</strong>, label: 'Price' },
+          ]}
+          rows={products}
+          getRowId={(r) => r.sku}
+        />,
+      );
+      const cells = rowCells('KS-20117');
+      expect(cells.map((cell) => cell.getAttribute('data-label'))).toEqual(['SKU', null, 'Price']);
+      expect(cells[1]).toHaveClass(/title/);
+    });
+
+    it('keeps table semantics explicit, since stacking changes display', () => {
+      render(
+        <DataTable
+          caption="Catalog items"
+          columns={columns}
+          rows={products}
+          getRowId={(r) => r.sku}
+        />,
+      );
+      const table = screen.getByRole('table', { name: 'Catalog items' });
+      expect(table).toHaveAttribute('role', 'table');
+      for (const cell of rowCells('KS-10442')) {
+        expect(cell).toHaveAttribute('role', cell.tagName === 'TH' ? 'rowheader' : 'cell');
+      }
+    });
+
+    it('can opt out and scroll sideways instead', () => {
+      const { container } = render(
+        <DataTable
+          caption="Catalog items"
+          columns={columns}
+          rows={products}
+          getRowId={(r) => r.sku}
+          stackOnNarrow={false}
+        />,
+      );
+      expect(container.firstElementChild).not.toHaveClass(/stackable/);
+    });
+  });
 });

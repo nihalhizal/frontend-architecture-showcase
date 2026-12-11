@@ -1,6 +1,7 @@
 {
   "name": "@procura/platform",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Cross-cutting platform services: event bus, session, feature flags and module registry.",
   "type": "module",

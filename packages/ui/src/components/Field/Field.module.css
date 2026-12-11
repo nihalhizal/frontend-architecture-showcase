@@ -61,7 +61,8 @@
   border-color: var(--color-ink);
 }
 
-.control:has(:invalid:not(:placeholder-shown)),
+/* :user-invalid waits for interaction, so untouched required fields are not red. */
+.control:has(:user-invalid),
 .control:has([aria-invalid='true']) {
   border-color: var(--color-danger);
   box-shadow: inset 0 0 0 1px var(--color-danger);

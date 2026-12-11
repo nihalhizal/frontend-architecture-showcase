@@ -10,7 +10,7 @@ const PORT = 4173;
 export default defineConfig({
   testDir: './e2e',
   // The Module Federation build has its own config: playwright.federation.config.ts.
-  testIgnore: '**/federation/**',
+  testIgnore: ['**/federation/**', '**/screenshots/**'],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

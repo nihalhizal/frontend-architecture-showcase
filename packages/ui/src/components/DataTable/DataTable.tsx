@@ -22,6 +22,16 @@ export interface DataTableColumn<Row> {
   readonly width?: string;
   /** Render the cell as the row header (`<th scope="row">`) for screen readers. */
   readonly rowHeader?: boolean;
+  /**
+   * Label shown next to the value in the stacked (narrow) layout. Defaults to
+   * the header when it is a string; without one the value spans the line.
+   */
+  readonly label?: string;
+  /**
+   * Show this cell as the title of each stacked row. Defaults to the row
+   * header column.
+   */
+  readonly stackedTitle?: boolean;
 }
 
 export interface DataTableGroup {
@@ -55,6 +65,11 @@ export interface DataTableProps<Row> {
   /** Rendered when not loading and there are no rows. */
   emptyState?: ReactNode;
   density?: 'compact' | 'comfortable';
+  /**
+   * Below about 36rem of width, show each row as a stacked block of
+   * label/value lines instead of scrolling sideways. On by default.
+   */
+  stackOnNarrow?: boolean;
   className?: string;
 }
 
@@ -65,10 +80,17 @@ function nextSort(current: SortState | null | undefined, columnId: string): Sort
   return { columnId, direction: 'asc' };
 }
 
+const labelOf = <Row,>(column: DataTableColumn<Row>) =>
+  column.label ?? (typeof column.header === 'string' ? column.header : undefined);
+
 /**
  * Accessible data table in the price-book style: tabular figures, hairline
- * rows, optional section bands. Scrolls horizontally inside a focusable region
- * on narrow screens instead of breaking the layout.
+ * rows, optional section bands. On narrow containers each row stacks into
+ * label/value lines (sortable headers stay as a sort bar); with
+ * `stackOnNarrow={false}` it scrolls sideways in a focusable region instead.
+ *
+ * Table roles are set explicitly because the stacked layout changes `display`,
+ * which some browsers treat as dropping table semantics.
  */
 export function DataTable<Row>({
   caption,
@@ -84,19 +106,25 @@ export function DataTable<Row>({
   refreshing = false,
   emptyState,
   density = 'comfortable',
+  stackOnNarrow = true,
   className,
 }: DataTableProps<Row>) {
   const isEmpty = !loading && rows.length === 0;
+  const titleColumnId = (
+    columns.find((column) => column.stackedTitle) ?? columns.find((column) => column.rowHeader)
+  )?.id;
 
   const renderRow = (row: Row) => (
-    <tr key={getRowId(row)}>
+    <tr key={getRowId(row)} role="row">
       {columns.map((column) => {
         const CellTag = column.rowHeader ? 'th' : 'td';
+        const title = column.id === titleColumnId;
         return (
           <CellTag
             key={column.id}
-            {...(column.rowHeader ? { scope: 'row' } : {})}
-            className={cx(styles.cell, column.align === 'end' && styles.end)}
+            {...(column.rowHeader ? { scope: 'row', role: 'rowheader' } : { role: 'cell' })}
+            data-label={title ? undefined : labelOf(column)}
+            className={cx(styles.cell, column.align === 'end' && styles.end, title && styles.title)}
           >
             {column.cell(row)}
           </CellTag>
@@ -108,7 +136,7 @@ export function DataTable<Row>({
   const renderBody = () => {
     if (loading) {
       return Array.from({ length: loadingRowCount }, (_, index) => (
-        <tr key={`loading-${String(index)}`} aria-hidden>
+        <tr key={`loading-${String(index)}`} aria-hidden className={styles.loadingRow}>
           {columns.map((column) => (
             <td key={column.id} className={styles.cell}>
               <Skeleton width={column.align === 'end' ? '4rem' : '70%'} />
@@ -119,8 +147,8 @@ export function DataTable<Row>({
     }
     if (isEmpty) {
       return (
-        <tr>
-          <td colSpan={columns.length} className={styles.emptyCell}>
+        <tr role="row">
+          <td colSpan={columns.length} role="cell" className={styles.emptyCell}>
             {emptyState ?? 'No rows to show.'}
           </td>
         </tr>
@@ -137,8 +165,8 @@ export function DataTable<Row>({
     }
     return groups.map(({ group, rows: groupRows }) => (
       <Fragment key={group.id}>
-        <tr className={styles.bandRow}>
-          <th colSpan={columns.length} scope="colgroup" className={styles.band}>
+        <tr className={styles.bandRow} role="row">
+          <th colSpan={columns.length} scope="colgroup" role="columnheader" className={styles.band}>
             {group.code && <span className={styles.bandCode}>{group.code}</span>} {group.label}{' '}
             {group.count !== null && (
               <span className={styles.bandCount}>
@@ -156,13 +184,14 @@ export function DataTable<Row>({
 
   return (
     <div
-      className={cx(styles.scroller, className)}
+      className={cx(styles.scroller, stackOnNarrow && styles.stackable, className)}
       // Focusable so keyboard users can scroll a wide table (WCAG 2.1.1).
       tabIndex={0}
       role="region"
       aria-label={caption}
     >
       <table
+        role="table"
         className={cx(styles.table, styles[density], refreshing && !loading && styles.refreshing)}
         aria-busy={loading || refreshing || undefined}
       >
@@ -170,8 +199,8 @@ export function DataTable<Row>({
           {showCaption ? caption : <VisuallyHidden>{caption}</VisuallyHidden>}
           {loading && <VisuallyHidden> (loading)</VisuallyHidden>}
         </caption>
-        <thead>
-          <tr>
+        <thead role="rowgroup">
+          <tr role="row">
             {columns.map((column) => {
               const active = sort?.columnId === column.id ? sort.direction : null;
               const ariaSort =
@@ -180,6 +209,7 @@ export function DataTable<Row>({
                 <th
                   key={column.id}
                   scope="col"
+                  role="columnheader"
                   aria-sort={column.sortable ? (ariaSort ?? 'none') : undefined}
                   className={cx(styles.headerCell, column.align === 'end' && styles.end)}
                   style={column.width ? { width: column.width } : undefined}
@@ -209,7 +239,7 @@ export function DataTable<Row>({
             })}
           </tr>
         </thead>
-        <tbody>{renderBody()}</tbody>
+        <tbody role="rowgroup">{renderBody()}</tbody>
       </table>
     </div>
   );

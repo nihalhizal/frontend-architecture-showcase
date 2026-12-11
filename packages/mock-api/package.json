@@ -1,6 +1,7 @@
 {
   "name": "@procura/mock-api",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Mock HTTP API for the demo: deterministic synthetic data served through MSW.",
   "type": "module",

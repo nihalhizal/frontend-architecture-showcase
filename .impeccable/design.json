@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Procura",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Catalog Stock"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Section Band"
+      },
+      "shell": {
+        "role": "primary",
+        "displayName": "Catalog Green (shell)"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Catalog Green"
+      },
+      "tab-requests": {
+        "role": "secondary",
+        "displayName": "Ochre"
+      },
+      "tab-admin": {
+        "role": "tertiary",
+        "displayName": "Slate"
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "One per page."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column headers, nav group names, stacked-row labels. Never an eyebrow."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 12px 32px rgb(20 23 26 / 0.22), 0 2px 6px rgb(20 23 26 / 0.12)",
+        "purpose": "Dialogs and toasts only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "120ms"
+      },
+      {
+        "name": "normal",
+        "value": "180ms"
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions; reduced-motion respected."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-menu",
+        "value": "56rem"
+      },
+      {
+        "name": "table-stack (container)",
+        "value": "36rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action of a view.",
+      "html": "<button class=\"ds-btn-primary\">Submit for approval</button>",
+      "css": ".ds-btn-primary{height:40px;padding:0 16px;border:1px solid transparent;border-radius:0;background:var(--color-accent,#1F5C46);color:var(--color-on-accent,#fff);font:650 0.875rem/1 'Public Sans Variable','Public Sans',sans-serif;cursor:pointer;transition:background 120ms}.ds-btn-primary:hover{background:var(--color-accent-hover,#174836)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-focus,#14171A);outline-offset:2px}"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "chip",
+      "description": "Labelled status; the word carries the state.",
+      "html": "<span class=\"ds-badge\">In stock · 120</span>",
+      "css": ".ds-badge{display:inline-block;padding:2px 8px;border:1px solid currentColor;border-radius:0;background:var(--color-success-bg,#E2EEDF);color:var(--color-success,#28603A);font:650 0.75rem/1.35 'Public Sans Variable',sans-serif;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square control; invalid only after interaction.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search by item, SKU or supplier\">",
+      "css": ".ds-input{height:40px;padding:0 12px;border:1px solid var(--color-border-control,#767C80);border-radius:0;background:var(--color-surface,#fff);color:var(--color-ink,#14171A);font:400 0.875rem 'Public Sans Variable',sans-serif}.ds-input:hover{border-color:var(--color-ink,#14171A)}.ds-input:focus-visible{outline:2px solid var(--color-focus,#14171A);outline-offset:2px}"
+    },
+    {
+      "name": "Section Band",
+      "kind": "custom",
+      "refersTo": "section-band",
+      "description": "Opens each group in a grouped table.",
+      "html": "<div class=\"ds-band\"><b class=\"ds-code\">ELE</b> ELECTRICAL <span>92 items</span></div>",
+      "css": ".ds-band{display:flex;gap:12px;align-items:center;padding:8px 12px;background:var(--color-band,#E7E2D3);color:var(--color-ink,#14171A);font:650 0.75rem 'Public Sans Variable',sans-serif;letter-spacing:.06em;text-transform:uppercase}.ds-band span{color:var(--color-ink-muted,#4A5257);font-weight:400}.ds-code{padding:2px 6px;background:var(--color-ink,#14171A);color:var(--color-bg,#F7F5EF)}"
+    },
+    {
+      "name": "Index Tab Nav Link",
+      "kind": "nav",
+      "description": "Active side-nav link opens into the page.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-link\">Overview</a><a class=\"ds-link ds-active\" aria-current=\"page\">Product catalog</a></nav>",
+      "css": ".ds-rail{width:240px;padding:8px 0;background:var(--color-surface-sunken,#F0EDE4);box-shadow:inset -1px 0 0 var(--color-rule,#D6D1C2)}.ds-link{display:block;padding:10px 16px;color:var(--color-ink,#14171A);font:400 0.875rem 'Public Sans Variable',sans-serif;text-decoration:none}.ds-link:hover{background:var(--color-surface-sunken,#F0EDE4)}.ds-active{background:var(--color-bg,#F7F5EF);font-weight:650;box-shadow:inset 0 1px 0 var(--color-rule,#D6D1C2),inset 0 -1px 0 var(--color-rule,#D6D1C2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Supply Price Book",
+    "overview": "Procura is a working console for buying operating supplies, and it is drawn from the printed catalogs that trade buyers have always used: warm catalog stock, dense numbered rows, section bands, thumb-index tabs and plain labelled marks. It is an Operate surface: the visitor is there to finish a task, so brand lives in precise details (rules, bands, tab colours, tabular figures), never in decoration.",
+    "keyCharacteristics": [
+      "Warm paper ground, near-black ink, one committed green shell bar.",
+      "Each module owns an index-tab colour: catalog green, requests ochre, admin slate.",
+      "One grotesque (Public Sans) with tabular figures for every number.",
+      "Square corners; hairline rules inside tables, heavy rules above them.",
+      "Light and dark themes with the same structure."
+    ],
+    "rules": [
+      {
+        "name": "The Tab Colour Rule",
+        "body": "A module's colour appears only where it identifies that module: the side-nav group square, the rule under the module's page header, and request id marks. It is never used for generic emphasis.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use tabular figures and right-align every number column.",
+      "Do separate sections with rules of different weight, not with cards or shadows.",
+      "Do give every status a word, not only a colour.",
+      "Do keep the module's tab colour to identity marks."
+    ],
+    "donts": [
+      "Don't use gradients, glass, soft rounded cards or a blue SaaS accent.",
+      "Don't put an eyebrow or kicker label above a heading.",
+      "Don't mark active or selected items with a thick coloured side stripe; use the index-tab treatment.",
+      "Don't use monospace for anything but identifiers, code and JSON.",
+      "Don't show red on a field the user has not touched yet."
+    ]
+  }
+}

@@ -72,6 +72,7 @@ export function CatalogPage() {
       id: 'name',
       header: 'Item',
       sortable: true,
+      stackedTitle: true,
       cell: (row) => (
         <span className={styles.itemCell}>
           <Link

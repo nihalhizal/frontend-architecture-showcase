@@ -1,6 +1,7 @@
 {
   "name": "@procura/contracts",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Shared contracts between the shell and feature modules. The root entry is dependency-free; ./api adds zod schemas for HTTP payloads.",
   "type": "module",

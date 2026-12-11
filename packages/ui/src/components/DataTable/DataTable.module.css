@@ -133,3 +133,107 @@ tbody tr:not(.bandRow):hover .cell {
   opacity: 0.55;
   transition: opacity var(--motion-normal) var(--motion-ease);
 }
+
+/*
+ * Stacked layout for narrow containers: each row becomes a price-book entry,
+ * a title line followed by label/value lines. Sortable headers stay as a sort
+ * bar; other headers are hidden, their text moves next to each value.
+ */
+.stackable {
+  container: datatable / inline-size;
+}
+
+@container datatable (max-width: 36rem) {
+  .table,
+  .table thead,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-rule-strong);
+  }
+
+  .table thead:not(:has([aria-sort])) {
+    display: none;
+  }
+
+  .headerCell {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+
+  .headerCell:not([aria-sort]) {
+    display: none;
+  }
+
+  .end .sortButton {
+    flex-direction: row;
+  }
+
+  .table tbody tr:not(.bandRow) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .table .cell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    height: auto;
+    padding: 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .table .cell:not([data-label]) {
+    justify-content: flex-end;
+  }
+
+  .table .cell[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .table .cell.title {
+    order: -1;
+    justify-content: flex-start;
+    margin-bottom: var(--space-1);
+    text-align: left;
+    font-weight: var(--weight-semibold);
+  }
+
+  .table .emptyCell {
+    padding: 0;
+  }
+
+  .table .loadingRow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  tbody tr:not(.bandRow):hover .cell {
+    background: none;
+  }
+}

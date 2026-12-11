@@ -33,6 +33,7 @@ export function PermissionsPage() {
     },
     ...ROLES.map((role): DataTableColumn<Permission> => ({
       id: role,
+      label: role === user.role ? `${ROLE_LABELS[role]} (you)` : ROLE_LABELS[role],
       header: (
         <>
           {ROLE_LABELS[role]}

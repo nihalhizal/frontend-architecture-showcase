@@ -94,7 +94,8 @@
   height: calc(100vh - 3.5rem);
   overflow-y: auto;
   background: var(--color-surface-sunken);
-  border-right: 1px solid var(--color-rule);
+  /* Inset, so the active nav item's own background can cover it (index tab). */
+  box-shadow: inset -1px 0 0 var(--color-rule);
 }
 
 .main {
@@ -123,7 +124,7 @@
     z-index: var(--z-overlay);
     align-self: stretch;
     height: auto;
-    border-right: 0;
+    box-shadow: none;
   }
 
   .sidebar[data-open] {

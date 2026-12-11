@@ -14,7 +14,7 @@ Primary: the staff of a fictional mid-size distributor, **Kestrel Supply Co.**, 
 - **Approver**: reviews submitted requests and approves or rejects them.
 - **Administrator**: manages role permissions and feature flags for the console.
 
-Secondary: hiring teams and tech leads evaluating the project as a portfolio piece. They read the architecture story in the README and the in-app "About this demo" information; the main UI is designed for the fictional daily user, not for them.
+Secondary: hiring teams and tech leads evaluating the project as a portfolio piece. They read the architecture story in the README and the ADRs; in the app, the Console overview page explains what each module is and why it is available, and the side rail labels all data as synthetic; the main UI is designed for the fictional daily user, not for them.
 
 ## Product Purpose
 

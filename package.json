@@ -28,6 +28,7 @@
     "check": "npm run format:check && npm run lint && npm run arch:check && npm run typecheck && npm run test && npm run build && npm run size",
     "e2e": "playwright test",
     "e2e:federation": "playwright test -c playwright.federation.config.ts",
+    "screenshots": "playwright test -c playwright.screenshots.config.ts",
     "e2e:ui": "playwright test --ui"
   },
   "devDependencies": {

@@ -19,3 +19,4 @@ test-results/
 # Design tool runtime state (decisions themselves are committed)
 .impeccable/hook.cache.json
 .impeccable/questions/
+.impeccable/review/
