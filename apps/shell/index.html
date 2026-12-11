@@ -7,7 +7,15 @@
       name="description"
       content="Procura — a modular procurement console built to demonstrate contract-driven frontend architecture. All data is synthetic."
     />
+    <meta name="theme-color" content="#1f5c46" />
     <title>Procura Console</title>
+    <script>
+      // Apply a saved theme before first paint to avoid a light/dark flash.
+      try {
+        var theme = JSON.parse(localStorage.getItem('procura.theme.v1'));
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

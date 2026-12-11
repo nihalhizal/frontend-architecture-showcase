@@ -1,0 +1,21 @@
+{
+  "name": "@procura/module-admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@procura/contracts": "0.1.0",
+    "@procura/platform": "0.1.0",
+    "@procura/ui": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-router": "^8.0.0"
+  }
+}

@@ -89,6 +89,8 @@
   padding: 0 var(--space-3);
   border: 0;
   background: transparent;
+  /* Explicit: controls sit on light surfaces even inside dark-coloured bars. */
+  color: var(--color-ink);
   outline: none;
   appearance: none;
 }

@@ -1,0 +1,9 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.loading > * {
+  max-width: 100%;
+}

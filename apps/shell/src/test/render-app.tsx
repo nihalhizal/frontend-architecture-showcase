@@ -1,0 +1,49 @@
+import type { FeatureModule, FeatureFlagKey, Role } from '@procura/contracts';
+import { createModuleRegistry, createPlatform, FLAGS_STORAGE_KEY } from '@procura/platform';
+import { createMemoryStorage } from '@procura/platform/testing';
+import { act, render, type RenderResult } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { AppProviders } from '../app/AppProviders.tsx';
+import { appRegistry } from '../app/modules.ts';
+import { createAppRoutes } from '../app/routes.tsx';
+import { createModuleLoader } from '../modules/module-loader.ts';
+
+export interface RenderAppOptions {
+  path?: string;
+  role?: Role;
+  flags?: Partial<Record<FeatureFlagKey, boolean>>;
+  /** Replace the real modules, e.g. with fixtures that fail to load. */
+  modules?: readonly FeatureModule[];
+}
+
+/**
+ * Renders the real shell (routes, providers, layout) in memory at a given URL.
+ * Async because modules suspend while loading: React only replays suspended
+ * renders queued inside an awaited `act`.
+ */
+export async function renderApp({ path = '/', role, flags, modules }: RenderAppOptions = {}) {
+  const storage = createMemoryStorage(flags ? { [FLAGS_STORAGE_KEY]: JSON.stringify(flags) } : {});
+  const platform = createPlatform({ storage, ...(role ? { defaultRole: role } : {}) });
+  const registry = modules ? createModuleRegistry(modules) : appRegistry;
+  const router = createMemoryRouter(createAppRoutes(registry), { initialEntries: [path] });
+
+  let view!: RenderResult;
+  await act(async () => {
+    view = render(
+      <AppProviders platform={platform} shell={{ registry, loader: createModuleLoader() }}>
+        <RouterProvider router={router} />
+      </AppProviders>,
+    );
+    await Promise.resolve();
+  });
+  return { ...view, platform, router };
+}
+
+/**
+ * Runs a user interaction inside an awaited `act`. Needed when the
+ * interaction starts loading a module: user-event wraps events in a
+ * synchronous act, where React never replays the suspended render.
+ */
+export async function interact(action: () => Promise<void>): Promise<void> {
+  await act(action);
+}

@@ -1,0 +1,92 @@
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.group {
+  --tone: var(--color-tab-catalog);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.group[data-tone='requests'] {
+  --tone: var(--color-tab-requests);
+}
+
+.group[data-tone='admin'] {
+  --tone: var(--color-tab-admin);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.tab {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--tone);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.link svg {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.link:hover {
+  background: var(--color-surface-sunken);
+}
+
+.link:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Active page: the module's thumb tab protrudes from the right edge. */
+.active {
+  background: var(--color-surface);
+  font-weight: var(--weight-semibold);
+  box-shadow: inset -4px 0 0 var(--tone, var(--color-ink));
+}
+
+.active svg {
+  color: var(--color-ink);
+}
+
+.nav > .active {
+  --tone: var(--color-rule-strong);
+}
+
+.note {
+  margin-top: auto;
+  padding: 0 var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
