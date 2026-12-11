@@ -2,6 +2,7 @@ import type { FeatureModule, FeatureFlagKey, Role } from '@procura/contracts';
 import { createModuleRegistry, createPlatform, FLAGS_STORAGE_KEY } from '@procura/platform';
 import { createMemoryStorage } from '@procura/platform/testing';
 import { act, render, type RenderResult } from '@testing-library/react';
+import { QueryClient } from '@tanstack/react-query';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { AppProviders } from '../app/AppProviders.tsx';
 import { appRegistry } from '../app/modules.ts';
@@ -30,7 +31,11 @@ export async function renderApp({ path = '/', role, flags, modules }: RenderAppO
   let view!: RenderResult;
   await act(async () => {
     view = render(
-      <AppProviders platform={platform} shell={{ registry, loader: createModuleLoader() }}>
+      <AppProviders
+        platform={platform}
+        shell={{ registry, loader: createModuleLoader() }}
+        queryClient={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
         <RouterProvider router={router} />
       </AppProviders>,
     );

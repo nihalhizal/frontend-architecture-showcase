@@ -29,6 +29,11 @@ export interface DataTableGroup {
   readonly label: ReactNode;
   /** Optional short code shown on the band, e.g. a category code. */
   readonly code?: string;
+  /**
+   * Item count shown on the band. Defaults to the rows rendered in the group;
+   * pass the true total for paged data, or null to hide it.
+   */
+  readonly count?: number | null;
 }
 
 export interface DataTableProps<Row> {
@@ -45,6 +50,8 @@ export interface DataTableProps<Row> {
   getGroup?: (row: Row) => DataTableGroup;
   loading?: boolean;
   loadingRowCount?: number;
+  /** Rows shown are stale while newer data loads (e.g. the next page). */
+  refreshing?: boolean;
   /** Rendered when not loading and there are no rows. */
   emptyState?: ReactNode;
   density?: 'compact' | 'comfortable';
@@ -74,6 +81,7 @@ export function DataTable<Row>({
   getGroup,
   loading = false,
   loadingRowCount = 6,
+  refreshing = false,
   emptyState,
   density = 'comfortable',
   className,
@@ -132,9 +140,13 @@ export function DataTable<Row>({
         <tr className={styles.bandRow}>
           <th colSpan={columns.length} scope="colgroup" className={styles.band}>
             {group.code && <span className={styles.bandCode}>{group.code}</span>} {group.label}{' '}
-            <span className={styles.bandCount}>
-              {groupRows.length} {groupRows.length === 1 ? 'item' : 'items'}
-            </span>
+            {group.count !== null && (
+              <span className={styles.bandCount}>
+                {(group.count ?? groupRows.length) === 1
+                  ? '1 item'
+                  : `${String(group.count ?? groupRows.length)} items`}
+              </span>
+            )}
           </th>
         </tr>
         {groupRows.map(renderRow)}
@@ -150,7 +162,10 @@ export function DataTable<Row>({
       role="region"
       aria-label={caption}
     >
-      <table className={cx(styles.table, styles[density])} aria-busy={loading || undefined}>
+      <table
+        className={cx(styles.table, styles[density], refreshing && !loading && styles.refreshing)}
+        aria-busy={loading || refreshing || undefined}
+      >
         <caption className={showCaption ? styles.caption : undefined}>
           {showCaption ? caption : <VisuallyHidden>{caption}</VisuallyHidden>}
           {loading && <VisuallyHidden> (loading)</VisuallyHidden>}

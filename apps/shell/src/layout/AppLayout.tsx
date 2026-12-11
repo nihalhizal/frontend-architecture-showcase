@@ -1,4 +1,4 @@
-import { ROLE_LABELS } from '@procura/contracts';
+import { ROLE_LABELS, shouldPreserveFocus } from '@procura/contracts';
 import { DEMO_USERS, useEvent } from '@procura/platform';
 import { IconButton, useToast } from '@procura/ui';
 import { useEffect, useRef, useState } from 'react';
@@ -10,13 +10,16 @@ import styles from './AppLayout.module.css';
 
 /** Moves focus to the main region after client-side navigation, like a page load would. */
 function useFocusMainOnNavigate(main: React.RefObject<HTMLElement | null>) {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = location.pathname;
+  const state: unknown = location.state;
   const previous = useRef(pathname);
   useEffect(() => {
     if (previous.current === pathname) return;
     previous.current = pathname;
+    if (shouldPreserveFocus(state)) return;
     main.current?.focus({ preventScroll: false });
-  }, [pathname, main]);
+  }, [pathname, state, main]);
 }
 
 export function AppLayout() {

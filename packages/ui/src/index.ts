@@ -46,4 +46,5 @@ export {
 } from './components/Toast/toast-context.ts';
 export { ToastProvider } from './components/Toast/ToastProvider.tsx';
 export { VisuallyHidden } from './components/VisuallyHidden/VisuallyHidden.tsx';
+export { Pagination, type PaginationProps } from './components/Pagination/Pagination.tsx';
 export { PALETTES, type ColorRole, type ThemeName } from './tokens/palette.ts';

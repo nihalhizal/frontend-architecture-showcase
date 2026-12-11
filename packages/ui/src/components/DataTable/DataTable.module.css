@@ -128,3 +128,8 @@ tbody tr:not(.bandRow):hover .cell {
 .emptyCell {
   padding: 0;
 }
+
+.refreshing tbody {
+  opacity: 0.55;
+  transition: opacity var(--motion-normal) var(--motion-ease);
+}

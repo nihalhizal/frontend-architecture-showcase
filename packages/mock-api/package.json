@@ -1,0 +1,19 @@
+{
+  "name": "@procura/mock-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mock HTTP API for the demo: deterministic synthetic data served through MSW.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@procura/contracts": "0.1.0",
+    "msw": "^3.0.10"
+  }
+}

@@ -9,6 +9,8 @@ export {
 } from './flags.ts';
 export {
   MODULE_IDS,
+  PRESERVE_FOCUS_STATE,
+  shouldPreserveFocus,
   type FeatureModule,
   type FeatureModuleEntry,
   type ModuleId,

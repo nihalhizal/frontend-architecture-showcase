@@ -43,3 +43,18 @@ export interface FeatureModule {
   readonly navigation: readonly NavItem[];
   readonly load: () => Promise<FeatureModuleEntry>;
 }
+
+/**
+ * Router `state` a module passes when it manages focus itself for a
+ * navigation, e.g. opening or closing a URL-addressable dialog. The shell
+ * otherwise moves focus to the main region after every route change.
+ */
+export const PRESERVE_FOCUS_STATE = { procuraPreserveFocus: true } as const;
+
+export function shouldPreserveFocus(state: unknown): boolean {
+  return (
+    typeof state === 'object' &&
+    state !== null &&
+    (state as { procuraPreserveFocus?: unknown }).procuraPreserveFocus === true
+  );
+}
