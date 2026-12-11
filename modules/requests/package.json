@@ -15,7 +15,11 @@
     "@procura/ui": "0.1.0"
   },
   "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
     "react": "^19.0.0",
     "react-router": "^8.0.0"
+  },
+  "devDependencies": {
+    "@procura/mock-api": "0.1.0"
   }
 }

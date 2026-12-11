@@ -12,8 +12,7 @@
   "dependencies": {
     "@procura/contracts": "0.1.0",
     "@procura/platform": "0.1.0",
-    "@procura/ui": "0.1.0",
-    "zod": "^4.6.7"
+    "@procura/ui": "0.1.0"
   },
   "peerDependencies": {
     "@tanstack/react-query": "^5.0.0",

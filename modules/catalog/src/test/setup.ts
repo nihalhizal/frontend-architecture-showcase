@@ -12,6 +12,7 @@ beforeAll(() => {
 afterEach(() => {
   cleanup();
   mockServer.resetHandlers();
+  mockServer.resetData();
 });
 
 afterAll(() => {

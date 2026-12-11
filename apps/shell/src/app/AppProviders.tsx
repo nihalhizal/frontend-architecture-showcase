@@ -2,6 +2,7 @@ import { type Platform, PlatformProvider } from '@procura/platform';
 import { ToastProvider } from '@procura/ui';
 import { type QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
+import { ModuleBackgrounds } from '../modules/ModuleBackgrounds.tsx';
 import { ShellContext, type ShellServices } from './shell-context.ts';
 
 export interface AppProvidersProps {
@@ -17,6 +18,7 @@ export function AppProviders({ platform, shell, queryClient, children }: AppProv
     <PlatformProvider platform={platform}>
       <QueryClientProvider client={queryClient}>
         <ShellContext value={shell}>
+          <ModuleBackgrounds />
           <ToastProvider>{children}</ToastProvider>
         </ShellContext>
       </QueryClientProvider>

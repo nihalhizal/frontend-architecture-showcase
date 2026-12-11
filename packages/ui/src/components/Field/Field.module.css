@@ -95,7 +95,21 @@
   appearance: none;
 }
 
-.input::placeholder {
+.textarea {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  line-height: var(--leading-normal);
+  outline: none;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
   color: var(--color-ink-subtle);
   opacity: 1;
 }

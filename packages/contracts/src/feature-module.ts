@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { AppEventMap, AppEventType } from './events.ts';
 import type { FeatureFlagKey } from './flags.ts';
 import type { Permission } from './permissions.ts';
 
@@ -42,6 +43,23 @@ export interface FeatureModule {
   readonly featureFlag?: FeatureFlagKey;
   readonly navigation: readonly NavItem[];
   readonly load: () => Promise<FeatureModuleEntry>;
+  /**
+   * Optional work that must happen while the module's UI is not loaded, such
+   * as reacting to another module's event. The shell runs it only while the
+   * module is available to the current user and calls the returned cleanup
+   * when that changes. Keep it tiny and import heavy code lazily.
+   */
+  readonly background?: (runtime: ModuleRuntime) => () => void;
+}
+
+/** The slice of the platform a module's background work may use. */
+export interface ModuleRuntime {
+  readonly events: {
+    emit<K extends AppEventType>(type: K, payload: AppEventMap[K]): void;
+    on<K extends AppEventType>(type: K, handler: (payload: AppEventMap[K]) => void): () => void;
+  };
+  /** The current demo user; read it when needed, it changes with the role switcher. */
+  currentUserId(): string;
 }
 
 /**

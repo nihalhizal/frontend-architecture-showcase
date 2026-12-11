@@ -39,3 +39,9 @@ export {
   useSession,
 } from './react/hooks.ts';
 export { PlatformProvider, type PlatformProviderProps } from './react/PlatformProvider.tsx';
+export {
+  ApiRequestError,
+  requestJson,
+  type RequestJsonOptions,
+  type ResponseSchema,
+} from './http.ts';

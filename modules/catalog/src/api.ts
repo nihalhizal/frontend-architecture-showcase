@@ -1,5 +1,5 @@
+import { ApiRequestError, requestJson, type ResponseSchema } from '@procura/platform';
 import {
-  ApiErrorSchema,
   CATALOG_API,
   CatalogOverviewSchema,
   ProductDetailSchema,
@@ -7,45 +7,11 @@ import {
   type ProductQuery,
   productQueryToSearchParams,
 } from '@procura/contracts/api';
-import type { z } from 'zod';
 
-/** A failed API call with a message that is safe to show to the user. */
-export class ApiRequestError extends Error {
-  override readonly name = 'ApiRequestError';
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-  }
-}
+export { ApiRequestError };
 
-async function getJson<T>(url: string, schema: z.ZodType<T>, signal?: AbortSignal): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    throw new ApiRequestError(0, 'The catalog service could not be reached.');
-  }
-
-  const body: unknown = await response.json().catch(() => undefined);
-  if (!response.ok) {
-    const parsed = ApiErrorSchema.safeParse(body);
-    throw new ApiRequestError(
-      response.status,
-      parsed.success ? parsed.data.error.message : `Request failed (${String(response.status)}).`,
-    );
-  }
-
-  const parsed = schema.safeParse(body);
-  if (!parsed.success) {
-    // A contract violation is a bug, not a user error: keep the detail in the console.
-    console.error('[catalog] response did not match the API contract', url, parsed.error);
-    throw new ApiRequestError(response.status, 'The catalog service sent an unexpected response.');
-  }
-  return parsed.data;
-}
+const getJson = <T>(url: string, schema: ResponseSchema<T>, signal?: AbortSignal) =>
+  requestJson(url, { schema, service: 'catalog', ...(signal ? { signal } : {}) });
 
 export const catalogKeys = {
   all: ['catalog'] as const,

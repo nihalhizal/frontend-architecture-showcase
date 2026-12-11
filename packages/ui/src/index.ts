@@ -5,6 +5,7 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from './components/Button/Button.tsx';
+export { buttonClasses } from './components/Button/button-classes.ts';
 export { IconButton, type IconButtonProps } from './components/Button/IconButton.tsx';
 export {
   DataTable,
@@ -30,6 +31,7 @@ export {
 } from './components/Field/SelectField.tsx';
 export { Switch, type SwitchProps } from './components/Field/Switch.tsx';
 export { TextField, type TextFieldProps } from './components/Field/TextField.tsx';
+export { TextAreaField, type TextAreaFieldProps } from './components/Field/TextAreaField.tsx';
 export { Icon, type IconName, type IconProps } from './components/Icon/Icon.tsx';
 export { ICON_NAMES } from './components/Icon/icon-paths.tsx';
 export {

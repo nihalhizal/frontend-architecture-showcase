@@ -10,11 +10,17 @@ import {
 import { http, HttpResponse } from 'msw/http';
 import { delay } from 'msw/utils/delay';
 import { type CatalogData, generateCatalog, toSummary } from './catalog-data.ts';
+import { createRequestsDb, type Persistence } from './requests-db.ts';
+import { createRequestHandlers } from './requests-handlers.ts';
 
 export interface MockApiOptions {
   /** Simulated network latency in ms: a fixed value or a [min, max] range. 0 in tests. */
   latency?: number | readonly [number, number];
   data?: CatalogData;
+  /** Clock for request timestamps; fixed in tests. */
+  now?: () => number;
+  /** Where request data survives reloads (localStorage in the browser). In memory when unset. */
+  persistence?: Persistence;
 }
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
@@ -77,9 +83,12 @@ function notFound(message: string) {
  */
 const anyOrigin = (path: string) => `*${path}`;
 
-export function createHandlers({
+/** The mock backend: its request handlers plus a way to restore the seeded data. */
+export function createMockApi({
   latency = [150, 450],
   data = generateCatalog(),
+  now,
+  persistence,
 }: MockApiOptions = {}) {
   const summaries = data.products.map(toSummary);
   const byId = new Map(data.products.map((product) => [product.id, product]));
@@ -92,7 +101,14 @@ export function createHandlers({
     if (ms > 0) await delay(ms);
   };
 
-  return [
+  const requestsDb = createRequestsDb({
+    products: data.products,
+    ...(now ? { now } : {}),
+    ...(persistence ? { persistence } : {}),
+  });
+
+  const handlers = [
+    ...createRequestHandlers(requestsDb, wait),
     http.get(anyOrigin(CATALOG_API.overview), async () => {
       await wait();
       return HttpResponse.json<CatalogOverview>({
@@ -112,4 +128,6 @@ export function createHandlers({
       return product ? HttpResponse.json(product) : notFound(`No product with id "${params.id}".`);
     }),
   ];
+
+  return { handlers, resetData: () => requestsDb.reset() };
 }

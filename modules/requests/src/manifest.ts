@@ -1,4 +1,5 @@
 import type { FeatureModule } from '@procura/contracts';
+import { requestsBackground } from './background.ts';
 
 /** Eager manifest: tiny, no UI code. The screens load on first visit. */
 export const requestsModule: FeatureModule = {
@@ -19,4 +20,5 @@ export const requestsModule: FeatureModule = {
     },
   ],
   load: () => import('./entry.tsx'),
+  background: requestsBackground,
 };

@@ -49,6 +49,8 @@ export async function renderApp({ path = '/', role, flags, modules }: RenderAppO
  * interaction starts loading a module: user-event wraps events in a
  * synchronous act, where React never replays the suspended render.
  */
-export async function interact(action: () => Promise<void>): Promise<void> {
-  await act(action);
+export async function interact(action: () => Promise<unknown>): Promise<void> {
+  await act(async () => {
+    await action();
+  });
 }

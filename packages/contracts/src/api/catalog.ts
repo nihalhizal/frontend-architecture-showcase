@@ -131,7 +131,12 @@ export const ProductPageSchema = z.object({
 export type ProductPage = z.infer<typeof ProductPageSchema>;
 
 export const ApiErrorSchema = z.object({
-  error: z.object({ code: z.string().min(1), message: z.string().min(1) }),
+  error: z.object({
+    code: z.string().min(1),
+    message: z.string().min(1),
+    /** 422 only: field-level messages keyed by body field, or `lines.<productId>`. */
+    fields: z.record(z.string(), z.string()).optional(),
+  }),
 });
 export type ApiError = z.infer<typeof ApiErrorSchema>;
 

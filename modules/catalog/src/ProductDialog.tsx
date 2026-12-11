@@ -1,7 +1,9 @@
 import { PRESERVE_FOCUS_STATE } from '@procura/contracts';
+import { usePermission } from '@procura/platform';
 import { Button, Dialog, ErrorState, Skeleton } from '@procura/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { AddToRequest } from './AddToRequest.tsx';
 import { ApiRequestError, catalogApi, catalogKeys } from './api.ts';
 import { formatLeadTime, formatMoney } from './format.ts';
 import styles from './ProductDialog.module.css';
@@ -16,6 +18,7 @@ export function ProductDialog() {
   const { productId = '' } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const canRequest = usePermission('requests:create');
   const product = useQuery({
     queryKey: catalogKeys.product(productId),
     queryFn: ({ signal }) => catalogApi.product(productId, signal),
@@ -44,7 +47,7 @@ export function ProductDialog() {
         if (!open) close();
       }}
       actions={
-        <Button variant="primary" onClick={close}>
+        <Button variant={canRequest ? 'secondary' : 'primary'} onClick={close}>
           Back to catalog
         </Button>
       }
@@ -97,6 +100,7 @@ export function ProductDialog() {
                 </div>
               ))}
           </dl>
+          {canRequest && <AddToRequest product={product.data} />}
         </div>
       )}
     </Dialog>

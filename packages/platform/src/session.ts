@@ -1,5 +1,7 @@
 import {
   type AppEventMap,
+  DEMO_USERS,
+  type DemoUser,
   isRole,
   type Permission,
   type Role,
@@ -9,18 +11,10 @@ import type { EventBus } from './event-bus.ts';
 import type { SafeStorage } from './storage.ts';
 import { createStore, type Store } from './store.ts';
 
-export interface SessionUser {
-  readonly id: string;
-  readonly name: string;
-  readonly role: Role;
-}
+export type SessionUser = DemoUser;
 
-/** Synthetic demo personas, one per role. No real people or accounts. */
-export const DEMO_USERS: Readonly<Record<Role, SessionUser>> = {
-  requester: { id: 'usr-req-01', name: 'Robin Hale', role: 'requester' },
-  approver: { id: 'usr-apr-01', name: 'Sam Ortiz', role: 'approver' },
-  admin: { id: 'usr-adm-01', name: 'Jordan Lee', role: 'admin' },
-};
+/** Re-exported for existing imports; the personas live in contracts so the mock API can share them. */
+export { DEMO_USERS };
 
 export interface SessionState {
   readonly user: SessionUser;

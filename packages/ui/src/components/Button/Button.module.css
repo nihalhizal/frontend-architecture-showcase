@@ -99,3 +99,7 @@
   min-width: 0;
   aspect-ratio: 1;
 }
+
+.asLink {
+  text-decoration: none;
+}

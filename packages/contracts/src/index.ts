@@ -13,6 +13,7 @@ export {
   shouldPreserveFocus,
   type FeatureModule,
   type FeatureModuleEntry,
+  type ModuleRuntime,
   type ModuleId,
   type NavIconName,
   type NavItem,
@@ -27,3 +28,4 @@ export {
   type Permission,
   type Role,
 } from './permissions.ts';
+export { DEMO_USER_HEADER, DEMO_USERS, type DemoUser } from './users.ts';
