@@ -3,5 +3,13 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["vitest.config.ts", "vitest.shared.ts", "playwright.config.ts", "e2e", "scripts"]
+  "include": [
+    "vitest.config.ts",
+    "federation.shared.ts",
+    "vitest.shared.ts",
+    "playwright.config.ts",
+    "playwright.federation.config.ts",
+    "e2e",
+    "scripts"
+  ]
 }

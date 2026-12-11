@@ -11,7 +11,14 @@ import { checkArchitecture, extractImports, layerOf, type Workspace } from './ru
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const WORKSPACE_GROUPS = ['apps', 'packages', 'modules'];
-const SKIP = new Set(['node_modules', 'dist', 'coverage', 'public']);
+const SKIP = new Set([
+  'node_modules',
+  'dist',
+  'dist-remote',
+  'dist-federated',
+  'coverage',
+  'public',
+]);
 
 interface PackageJson {
   name: string;

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-*/
 coverage/
 *.tsbuildinfo
 .vite/
@@ -11,6 +12,8 @@ test-results/
 .env
 .env.*
 !.env.example
+# Public build settings only (a localhost remote URL), no secrets.
+!apps/shell/.env.federated
 .claude/
 
 # Design tool runtime state (decisions themselves are committed)

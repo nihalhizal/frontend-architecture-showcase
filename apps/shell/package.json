@@ -7,9 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build:federated": "vite build --mode federated --outDir dist-federated",
+    "preview:federated": "vite preview --outDir dist-federated --port 4175 --strictPort"
   },
   "dependencies": {
+    "@module-federation/runtime": "^2.9.7",
     "@procura/contracts": "0.1.0",
     "@procura/mock-api": "0.1.0",
     "@procura/module-admin": "0.1.0",

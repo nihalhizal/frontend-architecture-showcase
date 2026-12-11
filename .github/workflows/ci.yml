@@ -48,6 +48,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - name: Module Federation build (admin as a remote)
+        run: npm run e2e:federation
       - name: Upload the Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
