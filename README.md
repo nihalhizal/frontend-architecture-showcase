@@ -7,7 +7,11 @@ and never import each other. Every person, supplier and price in it is synthetic
 
 ![Product catalog, desktop](docs/screenshots/catalog-desktop.png)
 
-**Live demo:** not deployed yet. The plan is in [Live demo](#live-demo).
+**Live demo:** https://frontend-architecture-showcase.vercel.app · **Storybook:**
+https://frontend-architecture-showcase.vercel.app/storybook/
+
+Sign-in is a mock: there are no passwords, and tokens are issued by a mock API running in your
+browser. See [Limitations](#limitations).
 
 ## What it demonstrates
 
@@ -17,6 +21,10 @@ and never import each other. Every person, supplier and price in it is synthetic
 - **Cross-module events.** "Add to draft request" in the catalog becomes a line in the requests
   module through a typed event bus; the admin event log shows the traffic live.
   ([ADR 0003](docs/adr/0003-typed-event-bus.md))
+- **Session handling against a mock auth API.** Short-lived access token in memory, rotating
+  refresh token, one shared refresh for concurrent 401s, return to the requested page after
+  signing in again, an inactivity warning with a countdown, and role-based landing pages.
+  ([ADR 0006](docs/adr/0006-mock-auth-and-sessions.md))
 - **Permission-aware UI.** Three demo roles (requester, approver, administrator). The UI hides or
   explains what a role cannot do, and the mock server refuses it as well.
 - **Feature flags.** Modules can be switched off at runtime; navigation, routes and events follow.
@@ -30,9 +38,14 @@ and never import each other. Every person, supplier and price in it is synthetic
   works, and it costs more than it saves at this size, so it stays opt-in.
   ([ADR 0001](docs/adr/0001-module-federation.md))
 - **Own design system.** `@procura/ui`: generated tokens, light and dark themes, accessible
-  components (table, dialog, toast, fields), WCAG 2.2 AA as the target. ([design system notes](docs/design-system.md))
+  components (table, dialog, toast, fields), WCAG 2.2 AA as the target, documented in
+  [Storybook](https://frontend-architecture-showcase.vercel.app/storybook/) with the a11y addon.
+  ([design system notes](docs/design-system.md))
 
 ## Try it
+
+Choose **Fast** under "Demo timing" on the sign-in page to see token refresh and the inactivity
+warning within a minute or two.
 
 1. Sign in as **Robin Hale (Requester)**, open a product in the catalog, add it to the draft request, fill
    in why and when, and submit.
@@ -53,7 +66,7 @@ and never import each other. Every person, supplier and price in it is synthetic
 | ------------------------------------------------------- | ----------------------------------------------------------- |
 | ![Catalog, mobile](docs/screenshots/catalog-mobile.png) | ![Approvals, mobile](docs/screenshots/approvals-mobile.png) |
 
-More in [docs/screenshots](docs/screenshots) (dark theme, feature flags, product dialog).
+More in [docs/screenshots](docs/screenshots) (sign-in, dark theme, feature flags, product dialog).
 
 ## Architecture
 
@@ -97,16 +110,17 @@ The allowed dependencies are defined once in
 
 ### Measurements
 
-Gzip sizes of the production build from `npm run size` (11 December 2026). CI fails if a group
+Gzip sizes of the production build from `npm run size` (17 December 2026). CI fails if a group
 grows past its budget.
 
-| Group             | What                                    | Gzip      | Budget |
-| ----------------- | --------------------------------------- | --------- | ------ |
-| `initial`         | Shell, first load                       | 129.43 kB | 140 kB |
-| `module:catalog`  | Catalog, first visit                    | 53.14 kB  | 58 kB  |
-| `module:admin`    | Admin, first visit                      | 50.24 kB  | 55 kB  |
-| `module:requests` | Requests, first visit                   | 41.00 kB  | 45 kB  |
-| `demo-backend`    | Mock API and synthetic data (demo only) | 190.76 kB | 210 kB |
+| Group                                    | What                                    | Gzip      | Budget |
+| ---------------------------------------- | --------------------------------------- | --------- | ------ |
+| `initial`                                | Shell, first load (includes sign-in)    | 133.87 kB | 140 kB |
+| `module:catalog`                         | Catalog, first visit                    | 53.31 kB  | 58 kB  |
+| `module:admin`                           | Admin, first visit                      | 50.45 kB  | 55 kB  |
+| `module:requests`                        | Requests, first visit                   | 41.10 kB  | 45 kB  |
+| `lazy:src/auth/SessionTimeoutDialog.tsx` | Inactivity dialog, loaded on first use  | 15.78 kB  | 18 kB  |
+| `demo-backend`                           | Mock API and synthetic data (demo only) | 191.77 kB | 210 kB |
 
 Module Federation comparison (first load: 156.0 kB bundled vs 265.6 kB federated) and how it was
 measured: [ADR 0001](docs/adr/0001-module-federation.md).
@@ -153,11 +167,14 @@ First run of the Playwright scripts: `npx playwright install chromium`.
 
 ## Testing
 
-- **285 unit, component and integration tests** in 28 files (Vitest projects per workspace). Tests
+- **321 unit, component and integration tests** in 33 files (Vitest projects per workspace). Tests
   find elements by role and accessible name; component tests include axe checks.
 - **Integration** tests run modules against the same MSW handlers the demo uses.
-- **10 end-to-end tests** (Playwright, Chromium) cover the purchase flow across modules and
-  roles, admin flags and event log, module isolation, and a mobile viewport.
+- **13 end-to-end tests** (Playwright, Chromium; 2 also run on a mobile viewport) cover the
+  purchase flow across modules and roles, admin flags and event log, module isolation, sign-in
+  with return to the requested page, a single refresh for concurrent expired requests, a refused
+  refresh token, and the inactivity timeout (with Playwright's clock). The same suite passed
+  against the live deployment on 17 December 2026.
 - **2 federation tests** load the admin module from a separate origin and recover from an outage.
 
 ## Repository layout
@@ -178,14 +195,21 @@ docs/adr/            architecture decision records
 
 ## Live demo
 
+https://frontend-architecture-showcase.vercel.app, with Storybook at
+[/storybook/](https://frontend-architecture-showcase.vercel.app/storybook/).
+
 The app is a static build (the mock API runs in the browser), so any static host works.
-`vercel.json` configures Vercel: build `apps/shell`, serve `dist`, and rewrite client-side routes
-to `index.html`. The demo will be linked here once it is deployed.
+`vercel.json` configures Vercel: build the shell and Storybook into `apps/shell/dist`, rewrite
+client-side routes to `index.html`, serve `mockServiceWorker.js` without caching, and send
+`X-Frame-Options: DENY` everywhere except Storybook, whose preview is a same-origin iframe.
 
 ## Limitations
 
-- **No real backend or authentication.** Roles are switched in the UI; the mock API trusts the
-  persona header. Data lives in each visitor's `localStorage`.
+- **The authentication is a mock.** No passwords; the "server" that issues and checks tokens runs
+  in the same browser, so it protects nothing. The refresh token sits in `localStorage`, which a
+  real app should not do (an `httpOnly` cookie is the usual answer). It exists to exercise the
+  client-side session handling. ([ADR 0006](docs/adr/0006-mock-auth-and-sessions.md))
+- **No real backend.** Data lives in each visitor's `localStorage`.
 - **Service workers required.** In a browser that blocks them, the console renders with API error
   states instead of data.
 - **English only, one currency (USD).** No i18n.
@@ -194,6 +218,10 @@ to `index.html`. The demo will be linked here once it is deployed.
   reviews during development; it has not had an audit with assistive-technology users.
 - **No automated visual regression tests.** Screenshots are regenerated and reviewed by eye.
 - **End-to-end tests run in Chromium only.**
+
+## How this was built
+
+Built with AI-assisted development (Claude Code). I defined the scope and architecture, reviewed every change, and can walk through each design decision.
 
 ## Data and licensing
 
