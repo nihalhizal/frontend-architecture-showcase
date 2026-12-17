@@ -73,13 +73,16 @@ describe('module background work', () => {
     expect(background).toHaveBeenCalledTimes(1);
     expect(runtimes[0]!.currentUserId()).toBe('usr-req-01');
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Viewing as' }), 'approver');
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: 'Signed in as' }),
+      'approver',
+    );
     await waitFor(() => {
       expect(cleanup).toHaveBeenCalledTimes(1);
     });
     expect(background).toHaveBeenCalledTimes(1);
 
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Viewing as' }), 'admin');
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Signed in as' }), 'admin');
     await waitFor(() => {
       expect(background).toHaveBeenCalledTimes(2);
     });

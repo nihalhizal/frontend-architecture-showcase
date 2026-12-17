@@ -1,6 +1,12 @@
-import type { FeatureModule, FeatureFlagKey, Role } from '@procura/contracts';
+import {
+  DEMO_USERS,
+  type DemoTimingId,
+  type FeatureModule,
+  type FeatureFlagKey,
+  type Role,
+} from '@procura/contracts';
 import { createModuleRegistry, createPlatform, FLAGS_STORAGE_KEY } from '@procura/platform';
-import { createMemoryStorage } from '@procura/platform/testing';
+import { createMemoryStorage, signedInStorage } from '@procura/platform/testing';
 import { act, render, type RenderResult } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -8,10 +14,15 @@ import { AppProviders } from '../app/AppProviders.tsx';
 import { appRegistry } from '../app/modules.ts';
 import { createAppRoutes } from '../app/routes.tsx';
 import { createModuleLoader } from '../modules/module-loader.ts';
+import { mockServer } from './setup.ts';
 
 export interface RenderAppOptions {
   path?: string;
-  role?: Role;
+  /** The demo user who is signed in at the start; null starts signed out. Default: requester. */
+  role?: Role | null;
+  timing?: DemoTimingId;
+  /** Extra localStorage entries at startup, e.g. a session prepared by the test. */
+  storage?: Record<string, string>;
   flags?: Partial<Record<FeatureFlagKey, boolean>>;
   /** Replace the real modules, e.g. with fixtures that fail to load. */
   modules?: readonly FeatureModule[];
@@ -22,9 +33,20 @@ export interface RenderAppOptions {
  * Async because modules suspend while loading: React only replays suspended
  * renders queued inside an awaited `act`.
  */
-export async function renderApp({ path = '/', role, flags, modules }: RenderAppOptions = {}) {
-  const storage = createMemoryStorage(flags ? { [FLAGS_STORAGE_KEY]: JSON.stringify(flags) } : {});
-  const platform = createPlatform({ storage, ...(role ? { defaultRole: role } : {}) });
+export async function renderApp({
+  path = '/',
+  role = 'requester',
+  timing = 'standard',
+  storage: initialStorage = {},
+  flags,
+  modules,
+}: RenderAppOptions = {}) {
+  const storage = createMemoryStorage({
+    ...initialStorage,
+    ...(role ? signedInStorage(mockServer.signIn(DEMO_USERS[role].id, timing)) : {}),
+    ...(flags ? { [FLAGS_STORAGE_KEY]: JSON.stringify(flags) } : {}),
+  });
+  const platform = createPlatform({ storage });
   const registry = modules ? createModuleRegistry(modules) : appRegistry;
   const router = createMemoryRouter(createAppRoutes(registry), { initialEntries: [path] });
 

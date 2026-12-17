@@ -55,6 +55,12 @@
   margin-left: auto;
 }
 
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .roleSwitcher {
   min-width: 13rem;
 }

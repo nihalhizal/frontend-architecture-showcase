@@ -90,7 +90,7 @@ describe('navigation from manifests', () => {
 describe('role switching', () => {
   it('updates navigation and announces the new persona', async () => {
     await renderApp({ role: 'requester' });
-    const switcher = await screen.findByRole('combobox', { name: 'Viewing as' });
+    const switcher = await screen.findByRole('combobox', { name: 'Signed in as' });
 
     await userEvent.selectOptions(switcher, 'admin');
 
@@ -105,7 +105,7 @@ describe('role switching', () => {
     ).toBeInTheDocument();
 
     await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Viewing as' }),
+      screen.getByRole('combobox', { name: 'Signed in as' }),
       'requester',
     );
 
