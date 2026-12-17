@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { navigateTo } from './support.ts';
+import { navigateTo, openAs } from './support.ts';
 
 test('each module is a separate chunk, loaded on first visit', async ({ page }) => {
   const scripts: string[] = [];
@@ -7,8 +7,9 @@ test('each module is a separate chunk, loaded on first visit', async ({ page }) 
     if (request.resourceType() === 'script') scripts.push(new URL(request.url()).pathname);
   });
 
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Console overview' })).toBeVisible();
+  // An administrator lands on /admin, so the catalog has not been loaded yet.
+  await openAs(page, '/', 'admin');
+  await expect(page.getByRole('heading', { level: 1, name: 'Roles & permissions' })).toBeVisible();
   const beforeVisit = scripts.length;
 
   await navigateTo(page, 'Product catalog');
@@ -22,7 +23,7 @@ test('a crashing module is contained and the rest of the console keeps working',
   await page.addInitScript(() => {
     window.localStorage.setItem('procura.flags.v1', JSON.stringify({ 'demo.crash-catalog': true }));
   });
-  await page.goto('/catalog');
+  await openAs(page, '/catalog', 'requester');
   await expect(page.getByRole('heading', { name: 'Catalog stopped working' })).toBeVisible();
 
   await navigateTo(page, 'My requests');
@@ -30,6 +31,11 @@ test('a crashing module is contained and the rest of the console keeps working',
 });
 
 test('permissions shape navigation and are enforced on direct links', async ({ page }) => {
+  // Signing in with a returnTo the role cannot open lands on the role's own start page.
+  await openAs(page, '/admin', 'requester');
+  await expect(page).toHaveURL(/\/catalog$/);
+
+  // A direct link still reaches the module gate, which explains the missing permission.
   await page.goto('/admin');
   await expect(
     page.getByRole('heading', { name: 'You don’t have access to Administration' }),
@@ -43,7 +49,7 @@ test('a switched-off module cannot receive catalog items', async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem('procura.flags.v1', JSON.stringify({ 'module.requests': false }));
   });
-  await page.goto('/catalog/items/ks-70001');
+  await openAs(page, '/catalog/items/ks-70001', 'requester');
   await page.getByRole('button', { name: 'Add to draft request' }).click();
   await expect(page.getByText('Purchase requests are unavailable right now')).toBeVisible();
 });

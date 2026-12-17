@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { navigateTo, switchRole } from './support.ts';
+import { navigateTo, openAs, switchRole } from './support.ts';
 
 test('an administrator crashes the catalog on purpose and restores it', async ({ page }) => {
-  await page.goto('/');
-  await switchRole(page, 'admin');
+  await openAs(page, '/', 'admin');
   await navigateTo(page, 'Feature flags');
 
   await page.getByRole('switch', { name: 'Simulate catalog crash' }).click();
@@ -18,7 +17,7 @@ test('an administrator crashes the catalog on purpose and restores it', async ({
 });
 
 test('the event log shows what modules told each other', async ({ page }) => {
-  await page.goto('/catalog/items/ks-70001');
+  await openAs(page, '/catalog/items/ks-70001', 'requester');
   await page.getByRole('button', { name: 'Add to draft request' }).click();
   await expect(page.getByText(/to your draft request \(1 item\)/)).toBeVisible();
   await page.getByRole('button', { name: 'Back to catalog' }).click();
@@ -33,8 +32,7 @@ test('the event log shows what modules told each other', async ({ page }) => {
 });
 
 test('turning a module off removes it everywhere at once', async ({ page }) => {
-  await page.goto('/');
-  await switchRole(page, 'admin');
+  await openAs(page, '/', 'admin');
   await navigateTo(page, 'Feature flags');
   await page.getByRole('switch', { name: 'Requests module' }).click();
 

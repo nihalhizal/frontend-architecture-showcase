@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { navigateTo, switchRole } from './support.ts';
+import { navigateTo, openAs, switchRole } from './support.ts';
 
 test('a request travels from catalog to approval and back @mobile', async ({ page }) => {
   // Requester finds an item and adds it to a draft from the catalog module.
-  await page.goto('/catalog');
+  await openAs(page, '/catalog', 'requester');
   await page.getByRole('searchbox', { name: 'Search catalog' }).fill('nitrile');
   await expect(page).toHaveURL(/q=nitrile/);
   await page.getByRole('link', { name: 'Nitrile gloves, size S' }).first().click();
@@ -31,7 +31,7 @@ test('a request travels from catalog to approval and back @mobile', async ({ pag
   await expect(page).toHaveURL(/\/requests\/PR-1029$/);
   await expect(page.getByText('Pending approval')).toBeVisible();
 
-  // Data lives in the mock backend and survives a reload.
+  // Data lives in the mock backend, and the session, so both survive a reload.
   await page.reload();
   await expect(page.getByText('Gloves for the spring deep clean.')).toBeVisible();
 
@@ -50,8 +50,7 @@ test('a request travels from catalog to approval and back @mobile', async ({ pag
 });
 
 test('an approver cannot sign off a request above their limit', async ({ page }) => {
-  await page.goto('/requests/approvals');
-  await switchRole(page, 'approver');
+  await openAs(page, '/requests/approvals', 'approver');
   const row = page.getByRole('row').filter({ hasText: 'Needs administrator' });
   await row.getByRole('link').click();
   await expect(page.getByText('Requests over $5,000.00 need an administrator.')).toBeVisible();

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { navigateTo, switchRole } from '../support.ts';
+import { navigateTo, openAs, switchRole } from '../support.ts';
 
 const REMOTE = 'http://localhost:4174';
 
@@ -9,7 +9,7 @@ test('the admin screens load from the remote and share the shell’s runtime', a
     if (response.url().startsWith(REMOTE)) remoteFiles.push(response.url().slice(REMOTE.length));
   });
 
-  await page.goto('/');
+  await openAs(page, '/', 'requester');
   await switchRole(page, 'admin');
   await navigateTo(page, 'Feature flags');
   await expect(page.getByRole('heading', { level: 1, name: 'Feature flags' })).toBeVisible();
@@ -31,7 +31,7 @@ test('the admin screens load from the remote and share the shell’s runtime', a
 });
 
 test('an unreachable remote is contained like any failed module', async ({ page, context }) => {
-  await page.goto('/');
+  await openAs(page, '/', 'requester');
   await switchRole(page, 'admin');
   // Load the catalog while online. Its chunk is part of the shell build, and
   // its data comes from the mock API's service worker, which needs no network.

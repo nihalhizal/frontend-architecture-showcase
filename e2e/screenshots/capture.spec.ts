@@ -1,12 +1,13 @@
 import { expect, type Page, test } from '@playwright/test';
+import { signIn } from '../support.ts';
 
 /**
  * Regenerates the README screenshots from the production build:
  *
  *   npm run screenshots
  *
- * Not part of the test suites. Sessions are set before load so no toast
- * covers the screens; theme comes from the emulated colour scheme.
+ * Not part of the test suites. Each screen is opened through the sign-in
+ * page, which returns to it; theme comes from the emulated colour scheme.
  */
 const OUT = 'docs/screenshots';
 const DESKTOP = { width: 1280, height: 800 };
@@ -18,10 +19,8 @@ async function open(
   role: 'requester' | 'approver' | 'admin',
   ready = (p: Page) => p.getByRole('heading', { level: 1 }).first(),
 ) {
-  await page.addInitScript((value) => {
-    localStorage.setItem('procura.session.v1', JSON.stringify({ role: value }));
-  }, role);
   await page.goto(path);
+  await signIn(page, role);
   await expect(ready(page)).toBeVisible();
   // Let data and fonts settle.
   await page.waitForLoadState('networkidle');
@@ -32,6 +31,15 @@ const shot = (page: Page, name: string) => page.screenshot({ path: `${OUT}/${nam
 
 test.describe('desktop', () => {
   test.use({ viewport: DESKTOP });
+
+  test('sign in', async ({ page }) => {
+    await page.goto('/login');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Sign in to the demo' }),
+    ).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await shot(page, 'sign-in');
+  });
 
   test('catalog', async ({ page }) => {
     await open(page, '/catalog', 'requester');
@@ -84,7 +92,7 @@ test.describe('desktop', () => {
     await page.getByRole('button', { name: 'Add to draft request' }).click();
     await expect(page.getByText(/to your draft request/)).toBeVisible();
     await page.getByRole('button', { name: 'Back to catalog' }).click();
-    await page.getByLabel('Viewing as').selectOption('admin');
+    await page.getByLabel('Signed in as').selectOption('admin');
     await page
       .getByRole('navigation', { name: 'Primary' })
       .getByRole('link', { name: 'Event log' })
