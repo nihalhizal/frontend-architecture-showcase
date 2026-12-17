@@ -96,6 +96,7 @@ export const ICON_PATHS = {
     </>
   ),
   external: <path d="M11.5 4h4.5v4.5M16 4l-7 7M14 11.5V16H4V6h4.5" />,
+  'sign-out': <path d="M8 4H4v12h4M12.5 6.5L16 10l-3.5 3.5M16 10H8" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof ICON_PATHS;
