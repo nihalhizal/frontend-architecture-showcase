@@ -2,15 +2,14 @@ import type { AppEventMap } from '@procura/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import { createEventBus } from './event-bus.ts';
 import { createFlagService, FLAGS_STORAGE_KEY } from './flags.ts';
-import { createSessionService, SESSION_STORAGE_KEY } from './session.ts';
+import { createSessionService } from './session.ts';
 import { createSafeStorage } from './storage.ts';
 import { createMemoryStorage } from './testing.ts';
 
-function setupSession(initial: Record<string, string> = {}) {
-  const backing = createMemoryStorage(initial);
+function setupSession() {
   const events = createEventBus<AppEventMap>();
-  const session = createSessionService({ storage: createSafeStorage(backing), events });
-  return { backing, events, session };
+  const session = createSessionService({ events });
+  return { events, session };
 }
 
 describe('session service', () => {
@@ -23,19 +22,8 @@ describe('session service', () => {
     expect(session.can('requests:approve')).toBe(false);
   });
 
-  it('restores a persisted role and ignores invalid persisted data', () => {
-    expect(
-      setupSession({ [SESSION_STORAGE_KEY]: '{"role":"approver"}' }).session.store.getState().user
-        .role,
-    ).toBe('approver');
-    expect(
-      setupSession({ [SESSION_STORAGE_KEY]: '{"role":"superuser"}' }).session.store.getState().user
-        .role,
-    ).toBe('requester');
-  });
-
-  it('switches role, persists it and announces the change', () => {
-    const { backing, events, session } = setupSession();
+  it('switches role and announces the change', () => {
+    const { events, session } = setupSession();
     const onRoleChanged = vi.fn();
     events.on('session/role-changed', onRoleChanged);
 
@@ -43,7 +31,6 @@ describe('session service', () => {
 
     expect(session.store.getState().user.name).toBe('Jordan Lee');
     expect(session.can('flags:manage')).toBe(true);
-    expect(JSON.parse(backing.snapshot()[SESSION_STORAGE_KEY] ?? '')).toEqual({ role: 'admin' });
     expect(onRoleChanged).toHaveBeenCalledExactlyOnceWith({
       previousRole: 'requester',
       role: 'admin',

@@ -18,9 +18,22 @@ export {
 } from './module-registry.ts';
 export { createPlatform, type CreatePlatformOptions, type Platform } from './platform.ts';
 export {
+  AUTH_STORAGE_KEY,
+  createAuthService,
+  type AuthService,
+  type AuthServiceOptions,
+  type AuthState,
+  type SessionEndReason,
+} from './auth.ts';
+export {
+  createIdleTimer,
+  type IdleState,
+  type IdleTimer,
+  type IdleTimerOptions,
+} from './idle-timer.ts';
+export {
   createSessionService,
   DEMO_USERS,
-  SESSION_STORAGE_KEY,
   type SessionService,
   type SessionState,
   type SessionUser,
@@ -41,10 +54,13 @@ export {
   usePlatform,
   useSession,
 } from './react/hooks.ts';
+export { useAuth, useIdleSession, type IdleSession } from './react/auth-hooks.ts';
 export { PlatformProvider, type PlatformProviderProps } from './react/PlatformProvider.tsx';
 export {
   ApiRequestError,
   requestJson,
+  setHttpTransport,
+  type HttpTransport,
   type RequestJsonOptions,
   type ResponseSchema,
 } from './http.ts';

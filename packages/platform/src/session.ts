@@ -8,7 +8,6 @@ import {
   ROLE_PERMISSIONS,
 } from '@procura/contracts';
 import type { EventBus } from './event-bus.ts';
-import type { SafeStorage } from './storage.ts';
 import { createStore, type Store } from './store.ts';
 
 export type SessionUser = DemoUser;
@@ -25,17 +24,11 @@ export interface SessionService {
   readonly store: Store<SessionState>;
   /** True when the current user holds the permission. */
   can(permission: Permission): boolean;
-  switchRole(role: Role): void;
-}
-
-export const SESSION_STORAGE_KEY = 'procura.session.v1';
-
-interface PersistedSession {
-  role: Role;
-}
-
-function isPersistedSession(value: unknown): value is PersistedSession {
-  return typeof value === 'object' && value !== null && isRole((value as { role?: unknown }).role);
+  /**
+   * Sets the acting user. The auth service calls it after signing in, and
+   * silently (announce: false) when it restores a session at startup.
+   */
+  switchRole(role: Role, options?: { announce?: boolean }): void;
 }
 
 function stateFor(role: Role): SessionState {
@@ -43,33 +36,29 @@ function stateFor(role: Role): SessionState {
 }
 
 export interface SessionServiceOptions {
-  storage: SafeStorage;
   events: EventBus<AppEventMap>;
   defaultRole?: Role;
 }
 
 /**
- * Demo session: there is no real authentication, the visitor picks a role.
- * The chosen role survives reloads, and every change is announced on the
+ * The acting demo user and their permissions. Who that is comes from the
+ * auth service (sign-in, token restore); every change is announced on the
  * event bus so modules can reset role-specific UI state.
  */
 export function createSessionService({
-  storage,
   events,
   defaultRole = 'requester',
 }: SessionServiceOptions): SessionService {
-  const persisted = storage.read(SESSION_STORAGE_KEY, isPersistedSession);
-  const store = createStore(stateFor(persisted?.role ?? defaultRole));
+  const store = createStore(stateFor(isRole(defaultRole) ? defaultRole : 'requester'));
 
   return {
     store,
     can: (permission) => store.getState().permissions.has(permission),
-    switchRole(role) {
+    switchRole(role, { announce = true } = {}) {
       const previousRole = store.getState().user.role;
       if (previousRole === role) return;
       store.setState(stateFor(role));
-      storage.write(SESSION_STORAGE_KEY, { role } satisfies PersistedSession);
-      events.emit('session/role-changed', { previousRole, role });
+      if (announce) events.emit('session/role-changed', { previousRole, role });
     },
   };
 }
