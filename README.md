@@ -132,21 +132,22 @@ leaves the browser.
 
 ## Scripts
 
-| Command                          | What it does                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------ |
-| `npm run dev`                    | Shell dev server                                                               |
-| `npm run build`                  | Production build of the shell                                                  |
-| `npm run preview`                | Serve the production build                                                     |
-| `npm run check`                  | Everything CI's verify job runs: format, lint, arch, types, tests, build, size |
-| `npm test`                       | Vitest across all workspaces                                                   |
-| `npm run lint`                   | Type-aware ESLint, zero warnings allowed                                       |
-| `npm run typecheck`              | TypeScript for every workspace                                                 |
-| `npm run arch:check`             | Fail on imports that break the layer rules                                     |
-| `npm run size`                   | Bundle size per chunk group against `scripts/bundle/budgets.json`              |
-| `npm run e2e`                    | Playwright end-to-end tests on the production build (desktop and mobile)       |
-| `npm run e2e:federation`         | Build the admin remote and federated shell, test them together                 |
-| `npm run screenshots`            | Regenerate `docs/screenshots`                                                  |
-| `npm run gallery -w @procura/ui` | Component gallery for the design system                                        |
+| Command                            | What it does                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`                      | Shell dev server                                                               |
+| `npm run build`                    | Production build of the shell                                                  |
+| `npm run preview`                  | Serve the production build                                                     |
+| `npm run check`                    | Everything CI's verify job runs: format, lint, arch, types, tests, build, size |
+| `npm test`                         | Vitest across all workspaces                                                   |
+| `npm run lint`                     | Type-aware ESLint, zero warnings allowed                                       |
+| `npm run typecheck`                | TypeScript for every workspace                                                 |
+| `npm run arch:check`               | Fail on imports that break the layer rules                                     |
+| `npm run size`                     | Bundle size per chunk group against `scripts/bundle/budgets.json`              |
+| `npm run e2e`                      | Playwright end-to-end tests on the production build (desktop and mobile)       |
+| `npm run e2e:federation`           | Build the admin remote and federated shell, test them together                 |
+| `npm run screenshots`              | Regenerate `docs/screenshots`                                                  |
+| `npm run storybook -w @procura/ui` | Storybook for the design system on port 6006 (a11y addon included)             |
+| `npm run build:storybook`          | Static Storybook into `apps/shell/dist/storybook`, served at `/storybook`      |
 
 First run of the Playwright scripts: `npx playwright install chromium`.
 
