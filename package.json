@@ -16,6 +16,7 @@
   "scripts": {
     "dev": "npm run dev -w @procura/shell --",
     "build": "npm run build -w @procura/shell",
+    "build:storybook": "npm run build-storybook -w @procura/ui",
     "size": "node scripts/bundle/budget.ts",
     "preview": "npm run preview -w @procura/shell --",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.json",
