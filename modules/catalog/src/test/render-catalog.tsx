@@ -1,11 +1,12 @@
-import type { FeatureFlagKey } from '@procura/contracts';
+import { DEMO_USERS, type FeatureFlagKey } from '@procura/contracts';
 import { createPlatform, FLAGS_STORAGE_KEY, PlatformProvider } from '@procura/platform';
-import { createMemoryStorage } from '@procura/platform/testing';
+import { createMemoryStorage, signedInStorage } from '@procura/platform/testing';
 import { ToastProvider } from '@procura/ui';
 import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import CatalogModule from '../entry.tsx';
+import { mockServer } from './setup.ts';
 
 /** Renders the catalog the way the shell mounts it: under /catalog/* with real providers. */
 export function renderCatalog(
@@ -13,7 +14,10 @@ export function renderCatalog(
   { flags = {} }: { flags?: Partial<Record<FeatureFlagKey, boolean>> } = {},
 ) {
   const platform = createPlatform({
-    storage: createMemoryStorage({ [FLAGS_STORAGE_KEY]: JSON.stringify(flags) }),
+    storage: createMemoryStorage({
+      ...signedInStorage(mockServer.signIn(DEMO_USERS.requester.id)),
+      [FLAGS_STORAGE_KEY]: JSON.stringify(flags),
+    }),
   });
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(

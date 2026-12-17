@@ -1,19 +1,20 @@
-import { type AppEventMap, DEMO_USER_HEADER, DEMO_USERS } from '@procura/contracts';
+import { type AppEventMap, DEMO_USERS } from '@procura/contracts';
 import { REQUESTS_API } from '@procura/contracts/api';
-import { createEventBus } from '@procura/platform';
+import { createEventBus, setHttpTransport } from '@procura/platform';
 import { expectNoA11yViolations } from '@procura/ui/testing';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { requestsBackground } from './background.ts';
 import { renderRequests } from './test/render-requests.tsx';
+import { mockServer } from './test/setup.ts';
 
 const base = 'http://localhost:3000';
 
 async function addToDraft(productId: string, quantity: number, user = DEMO_USERS.requester.id) {
   const response = await fetch(`${base}${REQUESTS_API.draftLines}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', [DEMO_USER_HEADER]: user },
+    headers: { 'Content-Type': 'application/json', ...mockServer.authHeaders(user) },
     body: JSON.stringify({ productId, quantity }),
   });
   expect(response.ok).toBe(true);
@@ -30,6 +31,15 @@ describe('background listener', () => {
     const events = createEventBus<AppEventMap>();
     const toasts: string[] = [];
     events.on('notifications/toast', ({ message }) => toasts.push(message));
+    // Outside a platform, requestJson needs a transport that sends the access token.
+    const restore = setHttpTransport((input, init) => {
+      const headers = new Headers(init?.headers);
+      for (const [name, value] of Object.entries(mockServer.authHeaders(DEMO_USERS.requester.id))) {
+        headers.set(name, value);
+      }
+      return fetch(input, { ...init, headers });
+    });
+    onTestFinished(restore);
     const stop = requestsBackground({ events, currentUserId: () => DEMO_USERS.requester.id });
 
     events.emit('requests/item-added', {

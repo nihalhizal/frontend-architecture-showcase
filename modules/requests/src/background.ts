@@ -6,10 +6,9 @@ import type { ModuleRuntime } from '@procura/contracts';
  */
 export function requestsBackground(runtime: ModuleRuntime): () => void {
   return runtime.events.on('requests/item-added', (item) => {
-    const userId = runtime.currentUserId();
     void import('./api.ts')
       .then(({ requestsApi }) =>
-        requestsApi.addLine(userId, { productId: item.productId, quantity: item.quantity }),
+        requestsApi.addLine({ productId: item.productId, quantity: item.quantity }),
       )
       .then(
         (draft) => {

@@ -19,7 +19,7 @@ import { parseStatus, STATUS_LABELS } from './status.ts';
 function DraftBand({ userId }: { userId: string }) {
   const draft = useQuery({
     queryKey: requestKeys.draft(userId),
-    queryFn: ({ signal }) => requestsApi.draft(userId, signal),
+    queryFn: ({ signal }) => requestsApi.draft(signal),
     // Items may have been added from the catalog since this was cached.
     staleTime: 0,
   });
@@ -69,7 +69,7 @@ export function MyRequestsPage() {
   const status = parseStatus(searchParams.get('status'));
   const list = useQuery({
     queryKey: requestKeys.list(user.id, 'mine', status),
-    queryFn: ({ signal }) => requestsApi.list(user.id, 'mine', status, signal),
+    queryFn: ({ signal }) => requestsApi.list('mine', status, signal),
     enabled: canCreate,
   });
 

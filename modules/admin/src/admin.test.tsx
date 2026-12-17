@@ -1,10 +1,11 @@
-import { DEMO_USER_HEADER, DEMO_USERS } from '@procura/contracts';
+import { DEMO_USERS } from '@procura/contracts';
 import { REQUESTS_API } from '@procura/contracts/api';
 import { expectNoA11yViolations } from '@procura/ui/testing';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { renderAdmin } from './test/render-admin.tsx';
+import { mockServer } from './test/setup.ts';
 
 const switchFor = (label: string) => screen.getByRole('switch', { name: label });
 
@@ -75,11 +76,14 @@ describe('feature flags', () => {
   it('resets the demo data after confirmation', async () => {
     const draft = () =>
       fetch(`http://localhost:3000${REQUESTS_API.draft}`, {
-        headers: { [DEMO_USER_HEADER]: DEMO_USERS.requester.id },
+        headers: mockServer.authHeaders(DEMO_USERS.requester.id),
       }).then((response) => response.json() as Promise<{ lines: unknown[] }>);
     await fetch(`http://localhost:3000${REQUESTS_API.draftLines}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', [DEMO_USER_HEADER]: DEMO_USERS.requester.id },
+      headers: {
+        'Content-Type': 'application/json',
+        ...mockServer.authHeaders(DEMO_USERS.requester.id),
+      },
       body: JSON.stringify({ productId: 'ks-70001', quantity: 1 }),
     });
     expect((await draft()).lines).toHaveLength(1);

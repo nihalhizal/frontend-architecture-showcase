@@ -19,7 +19,7 @@ export function ApprovalsPage() {
   const status = raw === 'all' ? undefined : (parseStatus(raw) ?? 'pending');
   const list = useQuery({
     queryKey: requestKeys.list(user.id, 'approvals', status),
-    queryFn: ({ signal }) => requestsApi.list(user.id, 'approvals', status, signal),
+    queryFn: ({ signal }) => requestsApi.list('approvals', status, signal),
     enabled: canApprove,
   });
 

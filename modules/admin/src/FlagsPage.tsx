@@ -116,12 +116,11 @@ function FlagList() {
 }
 
 function DemoData() {
-  const { user } = useSession();
   const queryClient = useQueryClient();
   const toast = useToast();
   const [confirming, setConfirming] = useState(false);
   const reset = useMutation({
-    mutationFn: () => resetDemoData(user.id),
+    mutationFn: () => resetDemoData(),
     onSuccess: () => {
       setConfirming(false);
       // Every module's cached requests are now stale.

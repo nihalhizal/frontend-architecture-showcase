@@ -8,6 +8,7 @@ export const EVENT_ROUTES: Readonly<Record<AppEventType, string>> = {
   'requests/item-added': 'Catalog → Requests',
   'requests/submitted': 'Requests → anyone',
   'session/role-changed': 'Platform → anyone',
+  'session/expired': 'Platform → anyone',
   'notifications/toast': 'Any module → Shell',
 };
 
@@ -20,6 +21,10 @@ export function describeEvent(event: LoggedEvent): string {
       return `${event.payload.requestId} submitted: ${String(event.payload.itemCount)} item(s), ${usd.format(event.payload.total.amountMinor / 100)}`;
     case 'session/role-changed':
       return `Role changed from ${ROLE_LABELS[event.payload.previousRole]} to ${ROLE_LABELS[event.payload.role]}`;
+    case 'session/expired':
+      return event.payload.reason === 'idle'
+        ? 'Session ended after inactivity'
+        : 'Session ended: the refresh token was refused';
     case 'notifications/toast':
       return `Toast (${event.payload.tone}): ${event.payload.message}`;
   }

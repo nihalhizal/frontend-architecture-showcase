@@ -18,9 +18,8 @@ type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 const call = <T>(
   url: string,
   schema: ResponseSchema<T>,
-  userId: string,
   options: { method?: Method; body?: unknown; signal?: AbortSignal } = {},
-) => requestJson(url, { schema, userId, service: 'requests', ...options });
+) => requestJson(url, { schema, service: 'requests', ...options });
 
 /** Query keys carry the user, so switching persona never shows another user's data. */
 export const requestKeys = {
@@ -33,30 +32,29 @@ export const requestKeys = {
 };
 
 export const requestsApi = {
-  list: (userId: string, scope: RequestScope, status?: RequestStatus, signal?: AbortSignal) => {
+  list: (scope: RequestScope, status?: RequestStatus, signal?: AbortSignal) => {
     const params = new URLSearchParams({ scope });
     if (status) params.set('status', status);
-    return call(`${REQUESTS_API.list}?${params.toString()}`, RequestListSchema, userId, {
+    return call(`${REQUESTS_API.list}?${params.toString()}`, RequestListSchema, {
       ...(signal ? { signal } : {}),
     });
   },
-  detail: (userId: string, id: string, signal?: AbortSignal) =>
-    call(REQUESTS_API.detail(id), PurchaseRequestSchema, userId, { ...(signal ? { signal } : {}) }),
-  decide: (userId: string, id: string, body: DecisionBody) =>
-    call(REQUESTS_API.decision(id), PurchaseRequestSchema, userId, { method: 'POST', body }),
-  draft: (userId: string, signal?: AbortSignal) =>
-    call(REQUESTS_API.draft, DraftRequestSchema, userId, { ...(signal ? { signal } : {}) }),
-  addLine: (userId: string, body: AddDraftLineBody) =>
-    call(REQUESTS_API.draftLines, DraftRequestSchema, userId, { method: 'POST', body }),
-  setQuantity: (userId: string, productId: string, quantity: number) =>
-    call(REQUESTS_API.draftLine(productId), DraftRequestSchema, userId, {
+  detail: (id: string, signal?: AbortSignal) =>
+    call(REQUESTS_API.detail(id), PurchaseRequestSchema, { ...(signal ? { signal } : {}) }),
+  decide: (id: string, body: DecisionBody) =>
+    call(REQUESTS_API.decision(id), PurchaseRequestSchema, { method: 'POST', body }),
+  draft: (signal?: AbortSignal) =>
+    call(REQUESTS_API.draft, DraftRequestSchema, { ...(signal ? { signal } : {}) }),
+  addLine: (body: AddDraftLineBody) =>
+    call(REQUESTS_API.draftLines, DraftRequestSchema, { method: 'POST', body }),
+  setQuantity: (productId: string, quantity: number) =>
+    call(REQUESTS_API.draftLine(productId), DraftRequestSchema, {
       method: 'PATCH',
       body: { quantity },
     }),
-  removeLine: (userId: string, productId: string) =>
-    call(REQUESTS_API.draftLine(productId), DraftRequestSchema, userId, { method: 'DELETE' }),
-  updateDraft: (userId: string, body: UpdateDraftBody) =>
-    call(REQUESTS_API.draft, DraftRequestSchema, userId, { method: 'PATCH', body }),
-  submit: (userId: string) =>
-    call(REQUESTS_API.submit, PurchaseRequestSchema, userId, { method: 'POST' }),
+  removeLine: (productId: string) =>
+    call(REQUESTS_API.draftLine(productId), DraftRequestSchema, { method: 'DELETE' }),
+  updateDraft: (body: UpdateDraftBody) =>
+    call(REQUESTS_API.draft, DraftRequestSchema, { method: 'PATCH', body }),
+  submit: () => call(REQUESTS_API.submit, PurchaseRequestSchema, { method: 'POST' }),
 };

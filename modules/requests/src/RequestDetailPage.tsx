@@ -52,7 +52,7 @@ function DecisionPanel({ request, userId }: { request: PurchaseRequest; userId: 
 
   const decide = useMutation({
     mutationFn: (outcome: 'approved' | 'rejected') =>
-      requestsApi.decide(userId, request.id, { outcome, note }),
+      requestsApi.decide(request.id, { outcome, note }),
     onSuccess: (updated) => {
       queryClient.setQueryData(requestKeys.detail(userId, updated.id), updated);
       void queryClient.invalidateQueries({ queryKey: [...requestKeys.forUser(userId), 'list'] });
@@ -148,7 +148,7 @@ export function RequestDetailPage() {
   const { user, permissions } = useSession();
   const request = useQuery({
     queryKey: requestKeys.detail(user.id, id),
-    queryFn: ({ signal }) => requestsApi.detail(user.id, id, signal),
+    queryFn: ({ signal }) => requestsApi.detail(id, signal),
     retry: (count, error) =>
       !(error instanceof ApiRequestError && error.status === 404) && count < 1,
   });

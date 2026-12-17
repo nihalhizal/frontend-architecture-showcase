@@ -110,7 +110,7 @@ function DraftEditor({ userId, draft }: { userId: string; draft: DraftRequest })
 
   const setQuantity = useMutation({
     mutationFn: ({ productId, quantity }: { productId: string; quantity: number }) =>
-      requestsApi.setQuantity(userId, productId, quantity),
+      requestsApi.setQuantity(productId, quantity),
     onSuccess: (next, { productId }) => {
       saveDraft(next);
       setFieldErrors(({ [`lines.${productId}`]: _cleared, ...rest }) => rest);
@@ -121,7 +121,7 @@ function DraftEditor({ userId, draft }: { userId: string; draft: DraftRequest })
   });
 
   const removeLine = useMutation({
-    mutationFn: (line: RequestLine) => requestsApi.removeLine(userId, line.productId),
+    mutationFn: (line: RequestLine) => requestsApi.removeLine(line.productId),
     onSuccess: (next, line) => {
       saveDraft(next);
       toast.show({ tone: 'info', title: `Removed ${line.name} from the draft` });
@@ -138,11 +138,11 @@ function DraftEditor({ userId, draft }: { userId: string; draft: DraftRequest })
   const submit = useMutation({
     mutationFn: async () => {
       // Save the latest text first, so what is submitted is what is on screen.
-      await requestsApi.updateDraft(userId, {
+      await requestsApi.updateDraft({
         justification,
         neededBy: neededBy === '' ? null : neededBy,
       });
-      return requestsApi.submit(userId);
+      return requestsApi.submit();
     },
     onSuccess: (request) => {
       queryClient.setQueryData(requestKeys.detail(userId, request.id), request);
@@ -298,7 +298,7 @@ export function DraftPage() {
   const canCreate = permissions.has('requests:create');
   const draft = useQuery({
     queryKey: requestKeys.draft(user.id),
-    queryFn: ({ signal }) => requestsApi.draft(user.id, signal),
+    queryFn: ({ signal }) => requestsApi.draft(signal),
     staleTime: 0,
     enabled: canCreate,
   });
