@@ -34,9 +34,9 @@ and never import each other. Every person, supplier and price in it is synthetic
 
 ## Try it
 
-1. As **Robin Hale (Requester)**, open a product in the catalog, add it to the draft request, fill
+1. Sign in as **Robin Hale (Requester)**, open a product in the catalog, add it to the draft request, fill
    in why and when, and submit.
-2. Switch to **Sam Ortiz (Approver)** with "Viewing as" in the top bar and approve or reject it
+2. Switch to **Sam Ortiz (Approver)** with "Signed in as" in the top bar and approve or reject it
    under Approvals. Requests over $5,000 need an administrator.
 3. Switch to **Jordan Lee (Administrator)**: see the permission matrix, switch modules off under
    Feature flags, watch the Event log, or reset the demo data.
@@ -60,7 +60,7 @@ More in [docs/screenshots](docs/screenshots) (dark theme, feature flags, product
 ```mermaid
 flowchart TB
   subgraph app["apps/shell"]
-    shell["Shell: layout, routing, module loader,<br/>error boundaries, role switcher"]
+    shell["Shell: layout, routing, module loader,<br/>error boundaries, sign-in and session UI"]
   end
   subgraph modules["modules/* (lazy, one chunk group each)"]
     catalog["catalog"]

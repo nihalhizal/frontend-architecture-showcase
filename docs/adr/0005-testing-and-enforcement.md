@@ -31,8 +31,8 @@ Rules:
   technology finds things.
 - A module is tested through its public entry with a test platform
   (`@procura/platform/testing`), not through its internals.
-- End-to-end tests drive the UI (role switcher, navigation menu on small
-  screens) instead of seeding state, except where the test is about state.
+- End-to-end tests drive the UI (sign-in page, user switcher, navigation
+  menu on small screens) instead of seeding state, except where the test is about state.
 - Budgets fail on growth and on stale entries, so the numbers in the README
   stay true.
 

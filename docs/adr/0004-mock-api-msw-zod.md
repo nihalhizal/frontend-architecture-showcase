@@ -19,8 +19,9 @@ validation, authorization and data that survives a reload.
   builds. The shell imports it dynamically before the first render, so MSW
   and the synthetic data stay out of the initial bundle (measured as the
   separate `demo-backend` budget group).
-- The server side enforces permissions by the demo persona header, so the
-  UI hiding an action is not the only guard. Submitted requests persist in
+- The server side enforces permissions for the caller (first identified by
+  a demo persona header, since ADR 0006 by a bearer token), so the UI
+  hiding an action is not the only guard. Submitted requests persist in
   `localStorage`.
 - Every response is parsed with a zod schema from `packages/contracts/api`
   before the UI sees it (`requestJson` in `packages/platform/src/http.ts`).

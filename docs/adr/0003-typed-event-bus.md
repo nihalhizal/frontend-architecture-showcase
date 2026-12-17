@@ -24,7 +24,8 @@ Options considered:
 
 `packages/contracts/src/events.ts` defines `AppEventMap`, one entry per
 event type with its payload type (`requests/item-added`,
-`requests/submitted`, `session/role-changed`, `notifications/toast`). The
+`requests/submitted`, `session/role-changed`, `notifications/toast`, and
+`session/expired` since ADR 0006). The
 platform's `createEventBus` is typed by that map, so an unknown event type
 or a wrong payload is a compile error.
 

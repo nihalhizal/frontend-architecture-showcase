@@ -85,7 +85,7 @@ Square, 40px, with a control border that turns ink on focus plus a visible focus
 
 ### Navigation
 
-A green shell bar holds the brand, role switcher and theme toggle. The side rail groups links under module names, each with its tab-colour square. **Signature:** the active link is a thumb-index tab: it takes the page ground and covers the rail's edge rule, so it opens into the page it names.
+A green shell bar holds the brand, the demo user switcher with sign-out, and the theme toggle. The side rail groups links under module names, each with its tab-colour square. **Signature:** the active link is a thumb-index tab: it takes the page ground and covers the rail's edge rule, so it opens into the page it names.
 
 ### Section band (DataTable)
 
