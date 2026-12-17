@@ -18,8 +18,8 @@ const ACTIVE: IdleState = { phase: 'active', deadline: Number.POSITIVE_INFINITY 
 export interface IdleSession {
   readonly state: IdleState;
   /** "Stay signed in": restarts the idle timer and renews the tokens. */
-  extend(): Promise<void>;
-  signOut(): Promise<void>;
+  readonly extend: () => Promise<void>;
+  readonly signOut: () => Promise<void>;
 }
 
 /**
@@ -67,7 +67,7 @@ export function useIdleSession(): IdleSession {
 
   return {
     state,
-    async extend() {
+    extend: async () => {
       timer.current?.extend();
       await auth.refresh();
     },
