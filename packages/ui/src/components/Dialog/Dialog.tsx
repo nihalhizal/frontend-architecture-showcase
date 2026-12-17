@@ -15,6 +15,12 @@ export interface DialogProps {
   size?: 'sm' | 'md';
   /** Prevents closing by Escape or outside click, e.g. while a request is in flight. */
   dismissible?: boolean;
+  /**
+   * 'alertdialog' for an urgent message that needs a response, such as a
+   * session about to time out. Put `data-autofocus` on the control that
+   * should take focus when it opens; otherwise the first control does.
+   */
+  role?: 'dialog' | 'alertdialog';
 }
 
 /**
@@ -31,6 +37,7 @@ export function Dialog({
   actions,
   size = 'sm',
   dismissible = true,
+  role = 'dialog',
 }: DialogProps) {
   // Radix only restores focus to its own <Dialog.Trigger>. Controlled dialogs are
   // opened from arbitrary buttons, so remember the opener and return focus to it.
@@ -46,9 +53,17 @@ export function Dialog({
         <RadixDialog.Overlay className={styles.overlay} />
         <RadixDialog.Content
           className={cx(styles.content, styles[size])}
-          onOpenAutoFocus={() => {
+          role={role}
+          onOpenAutoFocus={(event) => {
             returnFocusTo.current =
               document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            const preferred = (
+              event.currentTarget as HTMLElement | null
+            )?.querySelector<HTMLElement>('[data-autofocus]');
+            if (preferred) {
+              event.preventDefault();
+              preferred.focus();
+            }
           }}
           onCloseAutoFocus={(event) => {
             const target = returnFocusTo.current;

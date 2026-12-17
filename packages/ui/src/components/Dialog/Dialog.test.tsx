@@ -92,4 +92,26 @@ describe('Dialog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Submit request' }));
     await expectNoA11yViolations(document.body);
   });
+
+  it('can open as an alertdialog with focus on a chosen action', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={() => undefined}
+        role="alertdialog"
+        dismissible={false}
+        title="Your session is about to end"
+        actions={
+          <>
+            <Button>Sign out</Button>
+            <Button variant="primary" data-autofocus>
+              Stay signed in
+            </Button>
+          </>
+        }
+      />,
+    );
+    expect(screen.getByRole('alertdialog', { name: 'Your session is about to end' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Stay signed in' })).toHaveFocus();
+  });
 });
