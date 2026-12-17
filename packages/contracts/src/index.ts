@@ -35,4 +35,14 @@ export {
   type Permission,
   type Role,
 } from './permissions.ts';
-export { DEMO_USER_HEADER, DEMO_USERS, type DemoUser } from './users.ts';
+export { DEMO_USERS, type DemoUser } from './users.ts';
+export {
+  AUTH_API,
+  AUTH_ERROR_CODES,
+  DEMO_TIMING_IDS,
+  DEMO_TIMINGS,
+  isDemoTimingId,
+  type AuthTokens,
+  type DemoTiming,
+  type DemoTimingId,
+} from './auth.ts';

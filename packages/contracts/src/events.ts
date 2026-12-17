@@ -37,6 +37,10 @@ export type AppEventMap = {
     readonly previousRole: Role;
     readonly role: Role;
   };
+  /** Platform → anyone: the signed-in session ended without the visitor signing out. */
+  'session/expired': {
+    readonly reason: 'expired' | 'idle';
+  };
   /** Any module → shell: show a transient notification. */
   'notifications/toast': {
     readonly tone: ToastTone;
@@ -51,6 +55,7 @@ export const APP_EVENT_TYPES = [
   'requests/item-added',
   'requests/submitted',
   'session/role-changed',
+  'session/expired',
   'notifications/toast',
 ] as const satisfies readonly AppEventType[];
 
