@@ -1,4 +1,4 @@
-import { useIdleSession } from '@procura/platform';
+import type { IdleSession } from '@procura/platform';
 import { Button, Dialog, VisuallyHidden } from '@procura/ui';
 import { useEffect, useState } from 'react';
 
@@ -30,8 +30,8 @@ function useSecondsLeft(deadline: number, running: boolean) {
  * when it opens; focus starts on "Stay signed in". The visible countdown
  * ticks every second, but screen readers hear it only at a few thresholds.
  */
-export function SessionTimeoutDialog() {
-  const { state, extend, signOut } = useIdleSession();
+export default function SessionTimeoutDialog({ idle }: { idle: IdleSession }) {
+  const { state, extend, signOut } = idle;
   const open = state.phase === 'warning';
   const seconds = useSecondsLeft(state.deadline, open);
   const [extending, setExtending] = useState(false);

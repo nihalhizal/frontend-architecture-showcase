@@ -2,7 +2,7 @@ import { DEMO_USERS } from '@procura/contracts';
 import { signedInStorage } from '@procura/platform/testing';
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { interact, renderApp } from '../test/render-app.tsx';
 import { mockServer } from '../test/setup.ts';
 
@@ -80,6 +80,10 @@ describe('session expiry', () => {
 });
 
 describe('inactivity timeout', () => {
+  // The dialog is lazy in the app; load it up front so the test times the session, not the transform.
+  beforeAll(async () => {
+    await import('./SessionTimeoutDialog.tsx');
+  });
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -91,8 +95,11 @@ describe('inactivity timeout', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000);
     });
-    const dialog = screen.getByRole('alertdialog', { name: 'Are you still there?' });
-    expect(screen.getByRole('button', { name: 'Stay signed in' })).toHaveFocus();
+    // The dialog's code loads on first use.
+    const dialog = await screen.findByRole('alertdialog', { name: 'Are you still there?' });
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Stay signed in' })).toHaveFocus();
+    });
     expect(dialog).toHaveTextContent('Signing you out in 0:30');
 
     await interact(() => userEvent.click(screen.getByRole('button', { name: 'Stay signed in' })));
@@ -107,5 +114,5 @@ describe('inactivity timeout', () => {
       expect(router.state.location.pathname).toBe('/login');
     });
     expect(screen.getByRole('status')).toHaveTextContent('signed out after a period of inactivity');
-  });
+  }, 15_000); // About three simulated minutes with a per-second countdown: slower than the default 5 s under a full parallel run.
 });

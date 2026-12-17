@@ -3,5 +3,6 @@
   "module:admin": 55,
   "module:catalog": 58,
   "module:requests": 45,
-  "demo-backend": 210
+  "demo-backend": 210,
+  "lazy:src/auth/SessionTimeoutDialog.tsx": 18
 }
