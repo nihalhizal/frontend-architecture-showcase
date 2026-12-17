@@ -1,4 +1,4 @@
-import { DEMO_USER_HEADER, DEMO_USERS } from '@procura/contracts';
+import { DEMO_USERS } from '@procura/contracts';
 import {
   APPROVER_LIMIT_MINOR,
   DEMO_API,
@@ -38,7 +38,7 @@ async function api(
     method: init.method ?? 'GET',
     headers: {
       'Content-Type': 'application/json',
-      ...(user ? { [DEMO_USER_HEADER]: user } : {}),
+      ...(user ? server.authHeaders(user) : {}),
     },
     ...(init.body !== undefined ? { body: JSON.stringify(init.body) } : {}),
   });
@@ -58,9 +58,12 @@ async function submitDraft(user = requester, productId = 'ks-70001') {
 }
 
 describe('authorization', () => {
-  it('requires a known demo user', async () => {
+  it('requires a valid access token', async () => {
     expect((await api(REQUESTS_API.list, null)).status).toBe(401);
-    expect((await api(REQUESTS_API.list, 'usr-nobody')).status).toBe(401);
+    const forged = await fetch(`${base}${REQUESTS_API.list}`, {
+      headers: { Authorization: 'Bearer at_forged' },
+    });
+    expect(forged.status).toBe(401);
   });
 
   it('enforces permissions on the server, not only in the UI', async () => {

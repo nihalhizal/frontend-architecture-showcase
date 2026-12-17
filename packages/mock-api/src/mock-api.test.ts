@@ -1,3 +1,4 @@
+import { DEMO_USERS } from '@procura/contracts';
 import {
   CATALOG_API,
   CatalogOverviewSchema,
@@ -102,25 +103,32 @@ describe('HTTP handlers', () => {
     server.close();
   });
 
+  const get = (path: string) =>
+    fetch(`${base}${path}`, { headers: server.authHeaders(DEMO_USERS.requester.id) });
+
+  it('refuses catalog reads without an access token', async () => {
+    expect((await fetch(`${base}${CATALOG_API.overview}`)).status).toBe(401);
+  });
+
   it('serves the overview', async () => {
-    const response = await fetch(`${base}${CATALOG_API.overview}`);
+    const response = await get(CATALOG_API.overview);
     const overview = CatalogOverviewSchema.parse(await response.json());
     expect(overview.productCount).toBe(catalog.products.length);
     expect(overview.supplierCount).toBe(16);
   });
 
   it('serves a filtered product page that matches the contract', async () => {
-    const response = await fetch(`${base}${CATALOG_API.products}?category=TLS&sort=sku&page=1`);
+    const response = await get(`${CATALOG_API.products}?category=TLS&sort=sku&page=1`);
     const page = ProductPageSchema.parse(await response.json());
     expect(page.items.every((item) => item.category === 'TLS')).toBe(true);
   });
 
   it('serves product detail and a typed 404', async () => {
     const product = catalog.products[0]!;
-    const found = await fetch(`${base}${CATALOG_API.product(product.id)}`);
+    const found = await get(CATALOG_API.product(product.id));
     expect(ProductDetailSchema.parse(await found.json()).sku).toBe(product.sku);
 
-    const missing = await fetch(`${base}${CATALOG_API.product('ks-00000')}`);
+    const missing = await get(CATALOG_API.product('ks-00000'));
     expect(missing.status).toBe(404);
     expect(await missing.json()).toEqual({
       error: { code: 'not_found', message: 'No product with id "ks-00000".' },

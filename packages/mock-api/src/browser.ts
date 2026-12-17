@@ -2,15 +2,17 @@ import { setupWorker } from 'msw/browser';
 import { createMockApi, type MockApiOptions } from './handlers.ts';
 
 export const MOCK_DB_STORAGE_KEY = 'procura.mock-db.v1';
+/** The mock server's refresh sessions (the client keeps its own tokens separately). */
+export const MOCK_AUTH_STORAGE_KEY = 'procura.mock-auth.v1';
 
-function localStoragePersistence() {
+function localStoragePersistence(key: string) {
   try {
     const storage = window.localStorage;
     return {
-      load: () => storage.getItem(MOCK_DB_STORAGE_KEY),
+      load: () => storage.getItem(key),
       save: (value: string) => {
         try {
-          storage.setItem(MOCK_DB_STORAGE_KEY, value);
+          storage.setItem(key, value);
         } catch {
           // Quota or privacy mode: keep working in memory.
         }
@@ -27,8 +29,13 @@ function localStoragePersistence() {
  * public folder (`npx msw init`). Request data persists in localStorage.
  */
 export async function startMockApi(options: MockApiOptions = {}): Promise<void> {
-  const persistence = localStoragePersistence();
-  const api = createMockApi({ ...(persistence ? { persistence } : {}), ...options });
+  const persistence = localStoragePersistence(MOCK_DB_STORAGE_KEY);
+  const authPersistence = localStoragePersistence(MOCK_AUTH_STORAGE_KEY);
+  const api = createMockApi({
+    ...(persistence ? { persistence } : {}),
+    ...(authPersistence ? { authPersistence } : {}),
+    ...options,
+  });
   const worker = setupWorker(...api.handlers);
   await worker.start({
     quiet: true,

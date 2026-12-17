@@ -11,7 +11,8 @@ import { http, HttpResponse } from 'msw/http';
 import { delay } from 'msw/utils/delay';
 import { type CatalogData, generateCatalog, toSummary } from './catalog-data.ts';
 import { createRequestsDb, type Persistence } from './requests-db.ts';
-import { createRequestHandlers } from './requests-handlers.ts';
+import { createAuthHandlers, createAuthStore } from './auth.ts';
+import { createGuard, createRequestHandlers } from './requests-handlers.ts';
 
 export interface MockApiOptions {
   /** Simulated network latency in ms: a fixed value or a [min, max] range. 0 in tests. */
@@ -21,6 +22,8 @@ export interface MockApiOptions {
   now?: () => number;
   /** Where request data survives reloads (localStorage in the browser). In memory when unset. */
   persistence?: Persistence;
+  /** Where refresh sessions survive reloads. In memory when unset. */
+  authPersistence?: Persistence;
 }
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
@@ -89,6 +92,7 @@ export function createMockApi({
   data = generateCatalog(),
   now,
   persistence,
+  authPersistence,
 }: MockApiOptions = {}) {
   const summaries = data.products.map(toSummary);
   const byId = new Map(data.products.map((product) => [product.id, product]));
@@ -107,27 +111,41 @@ export function createMockApi({
     ...(persistence ? { persistence } : {}),
   });
 
+  const auth = createAuthStore({
+    ...(now ? { now } : {}),
+    ...(authPersistence ? { persistence: authPersistence } : {}),
+  });
+  const guard = createGuard(auth, wait);
+
   const handlers = [
-    ...createRequestHandlers(requestsDb, wait),
-    http.get(anyOrigin(CATALOG_API.overview), async () => {
-      await wait();
-      return HttpResponse.json<CatalogOverview>({
-        productCount: data.products.length,
-        supplierCount: data.supplierCount,
-        categories: [...data.categories],
-      });
-    }),
-    http.get(anyOrigin(CATALOG_API.products), async ({ request }) => {
-      await wait();
-      const query = parseProductQuery(new URL(request.url).searchParams);
-      return HttpResponse.json<ProductPage>(queryProducts(summaries, query));
-    }),
-    http.get<{ id: string }>(anyOrigin(`${CATALOG_API.products}/:id`), async ({ params }) => {
-      await wait();
-      const product = byId.get(params.id);
-      return product ? HttpResponse.json(product) : notFound(`No product with id "${params.id}".`);
-    }),
+    ...createAuthHandlers(auth, wait),
+    ...createRequestHandlers(requestsDb, guard),
+    http.get(
+      anyOrigin(CATALOG_API.overview),
+      guard('catalog:read', () =>
+        HttpResponse.json<CatalogOverview>({
+          productCount: data.products.length,
+          supplierCount: data.supplierCount,
+          categories: [...data.categories],
+        }),
+      ),
+    ),
+    http.get(
+      anyOrigin(CATALOG_API.products),
+      guard('catalog:read', (_caller, request) => {
+        const query = parseProductQuery(new URL(request.url).searchParams);
+        return HttpResponse.json<ProductPage>(queryProducts(summaries, query));
+      }),
+    ),
+    http.get(
+      anyOrigin(`${CATALOG_API.products}/:id`),
+      guard('catalog:read', (_caller, _request, params) => {
+        const id = params.id ?? '';
+        const product = byId.get(id);
+        return product ? HttpResponse.json(product) : notFound(`No product with id "${id}".`);
+      }),
+    ),
   ];
 
-  return { handlers, resetData: () => requestsDb.reset() };
+  return { handlers, auth, resetData: () => requestsDb.reset() };
 }
