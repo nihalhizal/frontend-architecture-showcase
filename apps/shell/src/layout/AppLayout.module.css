@@ -52,6 +52,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-width: 0;
   margin-left: auto;
 }
 
@@ -59,6 +60,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .roleSwitcher {
@@ -85,6 +87,7 @@
 
 .menuButton {
   display: none;
+  flex: none;
 }
 
 .body {
@@ -149,6 +152,16 @@
 
   .roleSwitcher {
     min-width: 0;
-    max-width: 11rem;
+    max-width: 9.5rem;
+  }
+
+  /* Icon only; the text stays as the button's accessible name. */
+  .signOutText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

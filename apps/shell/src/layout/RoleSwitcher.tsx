@@ -45,12 +45,13 @@ export function RoleSwitcher({ className }: { className?: string }) {
       <Button
         size="sm"
         variant="ghost"
+        leadingIcon="sign-out"
         className={styles.onShell}
         onClick={() => {
           void auth.signOut();
         }}
       >
-        Sign out
+        <span className={styles.signOutText}>Sign out</span>
       </Button>
     </div>
   );
