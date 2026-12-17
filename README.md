@@ -30,7 +30,7 @@ and never import each other. Every person, supplier and price in it is synthetic
   works, and it costs more than it saves at this size, so it stays opt-in.
   ([ADR 0001](docs/adr/0001-module-federation.md))
 - **Own design system.** `@procura/ui`: generated tokens, light and dark themes, accessible
-  components (table, dialog, toast, fields), WCAG 2.2 AA as the target. ([DESIGN.md](DESIGN.md))
+  components (table, dialog, toast, fields), WCAG 2.2 AA as the target. ([design system notes](docs/design-system.md))
 
 ## Try it
 
