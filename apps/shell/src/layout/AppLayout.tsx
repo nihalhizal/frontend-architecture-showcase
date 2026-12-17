@@ -3,6 +3,7 @@ import { DEMO_USERS, useEvent } from '@procura/platform';
 import { IconButton, useToast } from '@procura/ui';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
+import { SessionTimeoutDialog } from '../auth/SessionTimeoutDialog.tsx';
 import { RoleSwitcher } from './RoleSwitcher.tsx';
 import { SideNav } from './SideNav.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
@@ -97,6 +98,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <SessionTimeoutDialog />
     </div>
   );
 }
